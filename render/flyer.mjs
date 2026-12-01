@@ -73,12 +73,19 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: ${INK};
   display: flex; flex-direction: column; text-align: center;
   padding: ${M * IN}px ${M * IN}px; }
+/* The mesh frames the sheet; it must never sit behind words. At the top it
+   has 2.5 in of empty paper to live in, above the lockup. At the foot the
+   last four lines run to within 0.75 in of the trim, so the band there is
+   held off until 93% -- the margin strip itself -- and capped at little more
+   than a third of the top band's weight. Grey small type over bright mesh
+   strands was the whole of the problem: the strands read as letterforms at
+   arm's length and the eye has to pick the words out of them. */
 .field { position: absolute; inset: 0; opacity: 0.4;
   background: url('${fieldURI}') center / cover no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.9) 12%,
-    rgba(0,0,0,0) 26%, rgba(0,0,0,0) 74%, rgba(0,0,0,.9) 88%, rgba(0,0,0,1) 100%);
+    rgba(0,0,0,0) 26%, rgba(0,0,0,0) 93%, rgba(0,0,0,.55) 100%);
           mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.9) 12%,
-    rgba(0,0,0,0) 26%, rgba(0,0,0,0) 74%, rgba(0,0,0,.9) 88%, rgba(0,0,0,1) 100%);
+    rgba(0,0,0,0) 26%, rgba(0,0,0,0) 93%, rgba(0,0,0,.55) 100%);
 }
 .top, .mid, .bot { position: relative; }
 .lockup { font-family: "Libertinus Math", serif; line-height: 1; }
