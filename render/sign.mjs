@@ -83,22 +83,6 @@ const fieldURI = await dataURI(resolve(ROOT, 'site/static/img', FIELD), 'image/p
 const markURI = `data:image/png;base64,${Buffer.from(
   await fetch(MARK).then(r => r.arrayBuffer())).toString('base64')}`;
 
-/* The code is 5 inches, which is the whole reason this is not a badge's QR
- * scaled up: a phone reads a code from about ten times its width, so five
- * inches is readable from four feet -- someone walking past, without crouching
- * at the board. */
-const qrSvg = await new Promise((ok, no) => {
-  const p = spawn('python3.13', ['-c', `
-import segno, sys
-segno.make(sys.argv[1], error='m').save(sys.stdout.buffer, kind='svg',
-    scale=10, border=2, dark='${DARK ? '#141312' : '#f5f0e1'}', light='${DARK ? '#efe9da' : '#201e1d'}')
-`, E.url], { stdio: ['ignore', 'pipe', 'inherit'] });
-  const out = [];
-  p.stdout.on('data', d => out.push(d));
-  p.on('exit', c => c === 0 ? ok(Buffer.concat(out)) : no(new Error('qr failed: ' + c)));
-});
-const qrURI = `data:image/svg+xml;base64,${qrSvg.toString('base64')}`;
-
 const fontDir = resolve(ROOT, 'site/static/fonts');
 let fontCss = await readFile(resolve(fontDir, 'fonts.css'), 'utf8');
 for (const f of [...new Set([...fontCss.matchAll(/url\('([^']+)'\)/g)].map(m => m[1]))])
@@ -107,7 +91,7 @@ for (const f of [...new Set([...fontCss.matchAll(/url\('([^']+)'\)/g)].map(m => 
 /* Every measure below is in inches, because that is what the thing is: a
  * 24-inch board, a letter page, an arm's reach. MARGIN is where a sandwich
  * board's frame stops gripping. */
-const M = 1.5, CLEAR_W = 20, CLEAR_H = 15;
+const M = 1.5, CLEAR_W = 20, CLEAR_H = num('clear', 17);
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${fontCss}
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -118,7 +102,7 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   padding: ${M * IN}px ${M * IN}px; }
 /* The field, cut away from the middle: a page taped over a Feynman diagram
    looks like a mistake; taped onto flat ground it looks like a plan. */
-.field { position: absolute; inset: 0; opacity: ${DARK ? 0.5 : 0.42};
+.field { position: absolute; inset: 0; opacity: ${DARK ? 0.4 : 0.36};
   background: url('${fieldURI}') center / cover no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 17%,
     rgba(0,0,0,0) 26%, rgba(0,0,0,0) 70%, rgba(0,0,0,1) 79%, rgba(0,0,0,1) 100%);
@@ -133,18 +117,21 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   line-height: 1.18; text-transform: uppercase; margin-top: ${0.42 * IN}px; }
 .rule { height: ${0.045 * IN}px; background: ${ACCENT}; width: 100%;
   margin: ${0.42 * IN}px 0; }
-.when { font-size: ${0.62 * IN}px; font-weight: 500; letter-spacing: 0.04em;
-  color: ${MUTED}; }
+/* The dates are the second thing anyone needs off this board and were set
+   in the muted grey at a size that read from four feet. Ink, and larger. */
+.when { font-size: ${0.82 * IN}px; font-weight: 700; letter-spacing: 0.02em;
+  color: ${INK}; }
 /* The empty middle, declared rather than left over: it is the reason the sign
    exists, so it takes its size first and the blocks take what is left. */
 .clear { width: ${CLEAR_W * IN}px; height: ${CLEAR_H * IN}px; flex: 0 0 auto;
   margin: auto 0; }
-.ask { font-size: ${0.72 * IN}px; font-weight: 700; letter-spacing: 0.05em;
-  text-transform: uppercase; margin-bottom: ${0.4 * IN}px; }
-.qr { width: ${5 * IN}px; height: ${5 * IN}px; display: block; margin: 0 auto;
-  border-radius: ${0.12 * IN}px; }
-.url { font-size: ${0.62 * IN}px; font-weight: 500; letter-spacing: 0.02em;
-  color: ${MUTED}; margin-top: ${0.34 * IN}px; }
+.ask { font-size: ${0.5 * IN}px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: ${INK}; opacity: 0.72;
+  margin-top: ${0.46 * IN}px; }
+/* With the code gone, the address is the only way off this board, so it is
+   set to be read standing back from it rather than tucked under a label. */
+.url { font-size: ${0.92 * IN}px; font-weight: 700; letter-spacing: 0; 
+  margin-top: ${0.26 * IN}px; }
 </style></head><body>
 <div class="sign">
   <div class="field"></div>
@@ -157,8 +144,8 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   </div>
   <div class="clear"></div>
   <div class="foot">
+    <div class="rule"></div>
     <div class="ask">Program, participants, &amp; details</div>
-    <img class="qr" src="${qrURI}" alt="">
     <div class="url">${E.urlText}</div>
   </div>
 </div></body></html>`;
@@ -183,19 +170,27 @@ if (a.includes('--audit')) {
       qr: '.qr', url: '.url' })) {
       const el = document.querySelector(q); if (!el) continue;
       const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
       out[k] = { x: r.x, y: r.y, w: r.width, h: r.height,
-                 size: parseFloat(getComputedStyle(el).fontSize) || null };
+                 size: parseFloat(cs.fontSize) || null,
+                 caps: cs.textTransform === 'uppercase' };
     }
     return out;
   });
   const inch = v => (v / DPI).toFixed(2).padStart(7);
   console.log(`\naudit — ${IN_W} x ${IN_H} in at ${DPI} dpi (${W} x ${H} px), inches`);
-  console.log(['element', 'left', 'top', 'width', 'height', 'type'].map((h, i) =>
-    i ? h.padStart(7) : h.padEnd(10)).join(''));
+  console.log(['element', 'left', 'top', 'width', 'height', 'type', 'cap', 'read at']
+    .map((h, i) => i ? h.padStart(8) : h.padEnd(10)).join(''));
   for (const [k, r] of Object.entries(rows)) {
     if (k === 'sign') continue;
+    /* Signage rule of thumb: one inch of cap height reads comfortably at
+       about ten feet. Archivo's capital is 0.72 of its em, so the cap height
+       is computed from the set size rather than guessed at. */
+    const cap = r.size ? r.size * 0.72 / DPI : null;
     console.log(k.padEnd(10) + inch(r.x) + inch(r.y) + inch(r.w) + inch(r.h)
-      + (r.size ? inch(r.size) : ''.padStart(7)));
+      + (r.size ? inch(r.size) : ''.padStart(8))
+      + (cap ? cap.toFixed(2).padStart(8) : ''.padStart(8))
+      + (cap ? `${Math.round(cap * 10)} ft`.padStart(8) : ''.padStart(8)));
   }
   const c = rows.clear;
   const letterP = Math.floor(c.w / DPI / 8.5) * Math.floor(c.h / DPI / 11);
