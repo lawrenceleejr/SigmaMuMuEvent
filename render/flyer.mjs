@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-/* The tip-jar flyer: letter, portrait, cream, with a QR to the event's own
+/* The support flyer: letter, portrait, cream, with a QR to the event's own
  * payment page.
  *
  *   node render/flyer.mjs                 # 8.5 x 11 in at 300 dpi, + PDF
  *   node render/flyer.mjs --audit
  *
- * "Tip jar" is not a flourish: it is what the event's own Indico menu calls
- * that link, and a flyer that renames it would be asking people to trust an
- * unfamiliar phrase and an unfamiliar URL at the same time.
+ * It does NOT say "tip jar", though that is what the Indico menu calls the
+ * link: at an event with a cocktail hour, a tip jar is the one on the bar,
+ * and a flyer asking people to scan one would be read as tipping the
+ * bartenders. The destination is named instead -- cardinalpay.stanford.edu --
+ * because the thing a stranger needs before scanning a QR is to know where it
+ * goes.
  *
  * 300 dpi here, where the sign is 150: this is read at arm's length and may
  * be photocopied, and at letter size the file is only 8 megapixels.
@@ -25,7 +28,7 @@ const str = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : a[i + 
 const DPI = num('dpi', 300), IN_W = num('w', 8.5), IN_H = num('h', 11);
 const W = Math.round(IN_W * DPI), H = Math.round(IN_H * DPI), IN = DPI;
 const PAY = str('url', 'https://cardinalpay.stanford.edu/pay/merchantservices/physics-muon-dec13');
-const OUT = resolve(ROOT, str('out', `out/sigmamumu-tipjar-flyer-${IN_W}x${IN_H}in.png`));
+const OUT = resolve(ROOT, str('out', `out/sigmamumu-support-flyer-${IN_W}x${IN_H}in.png`));
 
 const PAPER = '#f5f0e1', INK = '#201e1d', MUTED = '#605d5d', ACCENT = '#ec3013';
 
@@ -79,8 +82,8 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
 }
 .top, .mid, .bot { position: relative; }
 .lockup { font-family: "Libertinus Math", serif; line-height: 1; }
-.sig { font-size: ${1.5 * IN}px; }
-.mumu { font-size: ${0.72 * IN}px; }
+.sig { font-size: ${1.32 * IN}px; }
+.mumu { font-size: ${0.63 * IN}px; }
 .title { font-size: ${0.3 * IN}px; font-weight: 700; letter-spacing: 0.04em;
   text-transform: uppercase; line-height: 1.2; margin-top: ${0.16 * IN}px; }
 .rule { height: ${0.02 * IN}px; background: ${ACCENT}; margin: ${0.3 * IN}px auto;
@@ -89,10 +92,14 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   line-height: 1.1; }
 .body { font-size: ${0.235 * IN}px; font-weight: 500; line-height: 1.45;
   max-width: ${5.6 * IN}px; margin: ${0.26 * IN}px auto 0; text-wrap: pretty; }
-.qr { width: ${3 * IN}px; height: ${3 * IN}px; display: block; margin: ${0.42 * IN}px auto 0;
+.qr { width: ${2.8 * IN}px; height: ${2.8 * IN}px; display: block; margin: ${0.34 * IN}px auto 0;
   border-radius: ${0.06 * IN}px; }
-.scan { font-size: ${0.2 * IN}px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: ${ACCENT}; margin-top: ${0.26 * IN}px; }
+.scan { font-size: ${0.22 * IN}px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: ${ACCENT}; margin-top: ${0.2 * IN}px; }
+/* Where the code goes, in plain text. Nobody should have to scan a QR to find
+   out whose payment page it is. */
+.dest { font-size: ${0.185 * IN}px; font-weight: 500; letter-spacing: 0.01em;
+  color: ${MUTED}; margin-top: ${0.1 * IN}px; }
 .when { font-size: ${0.235 * IN}px; font-weight: 700; letter-spacing: 0.03em;
   text-transform: uppercase; }
 .where { font-size: ${0.2 * IN}px; font-weight: 500; color: ${MUTED};
@@ -107,11 +114,12 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
     <div class="rule"></div>
   </div>
   <div class="mid">
-    <div class="ask">The tip jar is open</div>
+    <div class="ask">Support the evening</div>
     <div class="body">The evening is free to attend. Your support helps make it
       possible, and can help bring students to the meeting.</div>
     <img class="qr" src="${qrURI}" alt="">
     <div class="scan">Scan to contribute</div>
+    <div class="dest">cardinalpay.stanford.edu</div>
   </div>
   <div class="bot">
     <div class="rule"></div>
@@ -140,30 +148,46 @@ if (a.includes('--audit')) {
   const rows = await page.evaluate(() => {
     const out = {};
     for (const [k, q] of Object.entries({ sheet: '.flyer', lockup: '.lockup', title: '.title',
-      ask: '.ask', body: '.body', qr: '.qr', scan: '.scan', when: '.when', where: '.where' })) {
+      rule1: '.top .rule', ask: '.ask', body: '.body', qr: '.qr', scan: '.scan',
+      dest: '.dest', rule2: '.bot .rule', when: '.when', where: '.where' })) {
       const el = document.querySelector(q); if (!el) continue;
-      const r = el.getBoundingClientRect();
-      out[k] = { x: r.x, y: r.y, w: r.width, h: r.height };
+      const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      out[k] = { x: r.x, y: r.y, w: r.width, h: r.height, size: parseFloat(cs.fontSize) || null };
     }
     return out;
   });
-  const inch = v => (v / DPI).toFixed(2).padStart(7);
-  console.log(`\naudit — ${IN_W} x ${IN_H} in at ${DPI} dpi`);
+  const inch = v => (v / DPI).toFixed(2).padStart(8);
+  const sheet = rows.sheet;
+  console.log(`\naudit — ${IN_W} x ${IN_H} in at ${DPI} dpi, inches`);
+  console.log(['element', 'left', 'right', 'top', 'width', 'height', 'type', 'cap', 'read at']
+    .map((h, i) => i ? h.padStart(8) : h.padEnd(9)).join(''));
+  const order = [];
   for (const [k, r] of Object.entries(rows)) {
     if (k === 'sheet') continue;
-    console.log(k.padEnd(8) + inch(r.x) + inch(r.y) + inch(r.w) + inch(r.h));
+    order.push([k, r]);
+    /* An inch of cap height reads at about ten feet; Archivo's capital is
+       0.72 of its em. A flyer is read at two to three feet, so anything over
+       about 0.3in of cap is comfortable and the small print still has to
+       clear roughly 0.1. */
+    const cap = r.size ? r.size * 0.72 / DPI : null;
+    console.log(k.padEnd(9) + inch(r.x) + inch(sheet.w - (r.x + r.w)) + inch(r.y)
+      + inch(r.w) + inch(r.h) + (r.size ? inch(r.size) : ''.padStart(8))
+      + (cap ? cap.toFixed(2).padStart(8) : ''.padStart(8))
+      + (cap ? `${(cap * 10).toFixed(1)} ft`.padStart(8) : ''.padStart(8)));
   }
-  const keys = Object.keys(rows).filter(k => k !== 'sheet');
-  const tight = [];
-  for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) {
-    const A = rows[keys[i]], B = rows[keys[j]];
-    const dy = Math.max(B.y - (A.y + A.h), A.y - (B.y + B.h));
-    const dx = Math.max(B.x - (A.x + A.w), A.x - (B.x + B.w));
-    const g = Math.max(dx, dy) / DPI;
-    if (g < 0) tight.push([keys[i], keys[j], g]);
+  console.log('\nvertical gaps between one block and the next:');
+  order.sort((a, b) => a[1].y - b[1].y);
+  for (let i = 1; i < order.length; i++) {
+    const prev = order[i - 1][1], cur = order[i][1];
+    const g = (cur.y - (prev.y + prev.h)) / DPI;
+    const flag = g < -0.01 ? '  OVERLAP' : g < 0.08 ? '  tight' : '';
+    console.log(`  ${order[i - 1][0]} -> ${order[i][0]}`.padEnd(26)
+      + g.toFixed(2).padStart(7) + ' in' + flag);
   }
-  console.log(tight.length ? tight.map(t => `OVERLAP ${t[0]}/${t[1]}`).join('\n')
-                           : 'clearances: nothing overlaps');
+  const top = order[0][1], bottom = order[order.length - 1][1];
+  console.log(`\nmargins: top ${(top.y / DPI).toFixed(2)}, `
+    + `bottom ${((sheet.h - (bottom.y + bottom.h)) / DPI).toFixed(2)}, `
+    + `sides ${(top.x / DPI).toFixed(2)} in`);
 }
 
 await mkdir(resolve(ROOT, 'out'), { recursive: true });
