@@ -41,16 +41,14 @@ const EVENTS = {
     wordmark: 'USMCC2026',
     title: 'US Muon Collider<br>Collaboration Meeting',
     when: 'Stanford &middot; December 13&ndash;16, 2026',
-    url: 'https://indico.muoncollider.us/e/usmcc2026',
-    urlText: 'indico.muoncollider.us/e/usmcc2026',
+    welcome: 'Welcome',
   },
   smm: {
     slug: 'sigmamumu', dark: false,
     wordmark: '&#963;&#956;&#956;',
     title: 'A Particle Physics<br>Alumni Reunion',
     when: 'Sunday, December 13, 2026 &middot; 4:30&ndash;6:30 p.m.',
-    url: 'https://hepalumni.muoncollider.us',
-    urlText: 'hepalumni.muoncollider.us',
+    welcome: 'Welcome back',
   },
 };
 const E = EVENTS[EVENT];
@@ -91,7 +89,7 @@ for (const f of [...new Set([...fontCss.matchAll(/url\('([^']+)'\)/g)].map(m => 
 /* Every measure below is in inches, because that is what the thing is: a
  * 24-inch board, a letter page, an arm's reach. MARGIN is where a sandwich
  * board's frame stops gripping. */
-const M = 1.5, CLEAR_W = 20, CLEAR_H = num('clear', 17);
+const M = 1.5, CLEAR_W = 20, CLEAR_H = num('clear', 17.5);
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${fontCss}
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -125,13 +123,14 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
    exists, so it takes its size first and the blocks take what is left. */
 .clear { width: ${CLEAR_W * IN}px; height: ${CLEAR_H * IN}px; flex: 0 0 auto;
   margin: auto 0; }
-.ask { font-size: ${0.5 * IN}px; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: ${INK}; opacity: 0.72;
-  margin-top: ${0.46 * IN}px; }
-/* With the code gone, the address is the only way off this board, so it is
-   set to be read standing back from it rather than tucked under a label. */
-.url { font-size: ${0.92 * IN}px; font-weight: 700; letter-spacing: 0; 
-  margin-top: ${0.26 * IN}px; }
+/* The foot is a greeting, not a second set of instructions. Everything
+   operational -- programme, times, room changes -- goes on the letter pages
+   taped in the middle, where it can be changed on the morning; a board that
+   also carried an address would be asking a passer-by to do homework while
+   the schedule is right in front of them. A single word, set large enough to
+   read from across the corridor, bookends the name at the top. */
+.welcome { font-size: ${1.5 * IN}px; font-weight: 700; letter-spacing: -0.01em;
+  line-height: 1; margin-top: ${0.5 * IN}px; }
 </style></head><body>
 <div class="sign">
   <div class="field"></div>
@@ -145,8 +144,7 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   <div class="clear"></div>
   <div class="foot">
     <div class="rule"></div>
-    <div class="ask">Program, participants, &amp; details</div>
-    <div class="url">${E.urlText}</div>
+    <div class="welcome">${str('welcome', E.welcome)}</div>
   </div>
 </div></body></html>`;
 
@@ -166,8 +164,8 @@ if (a.includes('--audit')) {
   const rows = await page.evaluate(() => {
     const out = {};
     for (const [k, q] of Object.entries({ sign: '.sign', mark: '.mark', wordmark: '.wordmark',
-      title: '.title', rule: '.rule', when: '.when', clear: '.clear', ask: '.ask',
-      qr: '.qr', url: '.url' })) {
+      title: '.title', rule: '.rule', when: '.when', clear: '.clear',
+      welcome: '.welcome' })) {
       const el = document.querySelector(q); if (!el) continue;
       const r = el.getBoundingClientRect();
       const cs = getComputedStyle(el);
@@ -199,7 +197,7 @@ if (a.includes('--audit')) {
     + `from ${(c.y/DPI).toFixed(1)} to ${((c.y+c.h)/DPI).toFixed(1)} in down the sign`);
   console.log(`  holds ${letterP} letter sheets portrait, or ${letterL} landscape, edge to edge`);
   console.log(`  head ends ${(rows.when.y + rows.when.h) / DPI < c.y / DPI ? 'above it' : 'INSIDE IT'}`
-    + `, foot starts ${(rows.ask.y / DPI) > (c.y + c.h) / DPI ? 'below it' : 'INSIDE IT'}`);
+    + `, foot starts ${(rows.welcome.y / DPI) > (c.y + c.h) / DPI ? 'below it' : 'INSIDE IT'}`);
 }
 
 await mkdir(resolve(ROOT, 'out'), { recursive: true });
