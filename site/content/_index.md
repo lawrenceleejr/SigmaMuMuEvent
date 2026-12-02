@@ -63,6 +63,36 @@ affiliation = "Northeastern University"
 name = "Lauren Tompkins"
 affiliation = "Stanford University"
 
+# The sponsors of the whole USMCC2026 meeting, which this evening is part
+# of. Alphabetical by name. `logo` is a file in static/logos/row/, where
+# every mark is trimmed and weighted to sit beside the others.
+sponsors_note = "With thanks to the sponsors of the USMCC2026 meeting, which this evening is part of."
+
+[[params.sponsors]]
+name = "The Kavli Foundation"
+logo = "kavli-foundation.png"
+url = "https://www.kavlifoundation.org"
+
+[[params.sponsors]]
+name = "RadiaBeam"
+logo = "radiabeam.png"
+url = "https://radiabeam.com"
+
+[[params.sponsors]]
+name = "Stanford School of Humanities and Sciences"
+logo = "stanford-humsci.png"
+url = "https://humsci.stanford.edu"
+
+[[params.sponsors]]
+name = "Stanford Physics Department"
+logo = "stanford-physics.png"
+url = "https://physics.stanford.edu"
+
+[[params.sponsors]]
+name = "University of Tennessee, Knoxville, Department of Physics and Astronomy"
+logo = "utk-physics-astronomy.png"
+url = "https://physics.utk.edu"
+
 [[params.social]]
 name = "Instagram"
 url = "https://www.instagram.com/muoncollider.us"

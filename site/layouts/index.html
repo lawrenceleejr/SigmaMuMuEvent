@@ -77,6 +77,25 @@
   </section>
   {{ end }}
 
+  {{ with $p.sponsors }}
+  <section class="pane" id="sponsors">
+    <h2>Sponsors{{ partial "anchor.html" "sponsors" }}</h2>
+    {{ with $p.sponsors_note }}<p class="sponsors-note">{{ . }}</p>{{ end }}
+    <ul class="sponsors">
+      {{ range . }}
+      {{ $src := printf "logos/row/%s" .logo }}
+      {{ $cfg := imageConfig (printf "static/%s" $src) }}
+      <li>
+        <a href="{{ .url }}" rel="noopener" title="{{ .name }}">
+          <img src="{{ $src | relURL }}" alt="{{ .name }}"
+               width="{{ $cfg.Width }}" height="{{ $cfg.Height }}" loading="lazy">
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
   <footer class="pane pane--foot" id="contact">
     <p>US Muon Collider Collaboration · <span class="keep">σμμ</span> · {{ $p.dateline }}</p>
     {{ with $p.social }}

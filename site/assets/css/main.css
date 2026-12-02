@@ -275,6 +275,30 @@ h2 {
   text-underline-offset: 0.18em;
 }
 
+/* ---- sponsors ----------------------------------------------------------- */
+/* The marks come from static/logos/row/: each on a canvas of the same height
+   with its ink centred and already weighted against the others, so setting
+   every image to one height is what lines them up. No boxes, no rules
+   between them -- the logos are the content, and the space is the grid. */
+.sponsors-note { margin: 0 0 1.6rem; max-width: var(--measure); color: var(--muted);
+  font-size: 0.92rem; text-wrap: pretty; }
+.sponsors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem 2.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sponsors a { display: block; line-height: 0; }
+.sponsors img { display: block; height: 80px; width: auto; transition: opacity 0.15s ease; }
+.sponsors a:hover img, .sponsors a:focus-visible img { opacity: 0.72; }
+@media (max-width: 640px) {
+  .sponsors { gap: 0.6rem 1.8rem; }
+  .sponsors img { height: 64px; }
+}
+
 /* ---- section anchors ---------------------------------------------------- */
 /* Every section can be linked to. The # stays out of the way until you hover
    the heading or tab to it — except where there is no hover to reveal it. */
