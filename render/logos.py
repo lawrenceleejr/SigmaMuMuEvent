@@ -23,10 +23,29 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'site/static/logos/original', ROOT / 'site/static/logos/row'
 HEIGHT, CANVAS = 150, 200          # 150px of ink on a 200px transparent canvas
 WEIGHT = {'slac': 0.62, 'stanford-university-stacked': 1.0,
-          'ut-knoxville-horizontal': 0.78, 'ut-knoxville-stacked': 1.0}
+          'ut-knoxville-horizontal': 0.78, 'ut-knoxville-stacked': 1.0,
+          # December 2026 additions. The long one-line lockups come down
+          # furthest: at a common height H&S would run ten times as wide as it
+          # is tall and outweigh everything beside it. Stanford Physics is set
+          # so its "Stanford" matches the H&S wordmark when the two sit
+          # together; RadiaBeam stays at or under its published 88px height
+          # (0.58 x 150 = 87), because that file is all they publish.
+          'kavli-foundation': 0.72, 'radiabeam': 0.58,
+          'stanford-humsci': 0.46, 'stanford-physics': 0.64,
+          'utk-physics-astronomy': 0.6}
+
+# A "-white" original is the publisher's own reversed artwork. It feeds
+# white/ below, never the row.
+MARKS = [p for p in sorted(SRC.glob('*.png')) if not p.stem.endswith('-white')]
 
 OUT.mkdir(parents=True, exist_ok=True)
+TRIM = ROOT / 'site/static/logos/trimmed'
+TRIM.mkdir(parents=True, exist_ok=True)
 for src in sorted(SRC.glob('*.png')):
+    im = Image.open(src).convert('RGBA')
+    im.crop(im.getbbox()).save(TRIM / src.name, optimize=True)
+
+for src in MARKS:
     im = Image.open(src).convert('RGBA')
     im = im.crop(im.getbbox())                     # its own ink, none of its margin
     h = HEIGHT * WEIGHT.get(src.stem, 1.0)
@@ -45,14 +64,25 @@ for src in sorted(SRC.glob('*.png')):
 # not here -- it is grey type beside an orange square holding a white T, and
 # knocking that through is a design decision rather than a conversion. UT
 # publishes an official "Reversed on Dark" file; take that one.
+#
+# Where the publisher supplies its own reversed file (original/<stem>-white),
+# that is used as it is: RadiaBeam and H&S publish one, and Stanford Physics'
+# is its own lockup with the colours set white, which is how Stanford
+# reverses every signature. Kavli and both Tennessee marks are two-colour and
+# are left out for the same reason as the UT lockup.
 WHITE = ['slac', 'stanford-university-stacked']
+PUBLISHED_WHITE = [p.stem[:-len('-white')] for p in sorted(SRC.glob('*-white.png'))]
 WOUT = ROOT / 'site/static/logos/white'
 WOUT.mkdir(parents=True, exist_ok=True)
-for stem in WHITE:
-    im = Image.open(SRC / f'{stem}.png').convert('RGBA')
-    im = im.crop(im.getbbox())
-    r, g, b, a = im.split()
-    white = Image.merge('RGBA', (a.point(lambda _: 255),) * 3 + (a,))
+for stem in WHITE + PUBLISHED_WHITE:
+    if stem in PUBLISHED_WHITE:
+        white = Image.open(SRC / f'{stem}-white.png').convert('RGBA')
+        white = white.crop(white.getbbox())
+    else:
+        im = Image.open(SRC / f'{stem}.png').convert('RGBA')
+        im = im.crop(im.getbbox())
+        r, g, b, a = im.split()
+        white = Image.merge('RGBA', (a.point(lambda _: 255),) * 3 + (a,))
     h = HEIGHT * WEIGHT.get(stem, 1.0)
     scale = h / white.height
     white = white.resize((round(white.width * scale), round(white.height * scale)), Image.LANCZOS)
