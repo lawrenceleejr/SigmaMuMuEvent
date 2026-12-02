@@ -12,7 +12,7 @@ usmcc_url = "https://www.muoncollider.us"
 copyright = "© 2026 US Muon Collider Collaboration. All rights reserved."
 # Must sit up here with the other plain keys: in TOML a key written after an
 # [[array]] table belongs to that table's last entry.
-sponsors_note = "With thanks to the sponsors of the whole USMCC2026 meeting, of which this evening is a part."
+sponsors_note = "With thanks to the sponsors of the whole USMCC2026 meeting."
 
 [[params.questions]]
 op = "if"

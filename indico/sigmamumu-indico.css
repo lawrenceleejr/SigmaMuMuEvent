@@ -790,7 +790,11 @@ body > .header,
   display: flex !important;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 clamp(1.25rem, 3vw, 2.25rem);
+  /* centred: the row is in a card of its own, and wherever the column is
+     too narrow for one line the wrapped logos then read as a second row
+     rather than a straggler */
+  justify-content: center;
+  gap: 0 clamp(1.1rem, 2.6vw, 2rem);
   border: 0 !important;
 }
 .confBodyBox .editor-output table:has(img[src*="/logos/row/"]) td {
@@ -800,7 +804,7 @@ body > .header,
   margin: 0 !important;
 }
 .confBodyBox .editor-output img[src*="/logos/row/"] {
-  height: 64px !important;
+  height: 56px !important;
   width: auto !important;
   max-width: 100% !important;
   margin: 0 !important;
