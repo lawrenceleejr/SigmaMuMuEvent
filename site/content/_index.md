@@ -10,6 +10,9 @@ rsvp_label = "RSVP"
 rsvp_url = "https://indico.muoncollider.us/event/124/registrations/4/"
 usmcc_url = "https://www.muoncollider.us"
 copyright = "© 2026 US Muon Collider Collaboration. All rights reserved."
+# Must sit up here with the other plain keys: in TOML a key written after an
+# [[array]] table belongs to that table's last entry.
+sponsors_note = "With thanks to the sponsors of the whole USMCC2026 meeting, of which this evening is a part."
 
 [[params.questions]]
 op = "if"
@@ -64,24 +67,10 @@ name = "Lauren Tompkins"
 affiliation = "Stanford University"
 
 # The sponsors of the whole USMCC2026 meeting, which this evening is part
-# of. Alphabetical by name. `logo` is a file in static/logos/row/, where
-# every mark is trimmed and weighted to sit beside the others.
-sponsors_note = "With thanks to the sponsors of the USMCC2026 meeting, which this evening is part of."
-
-[[params.sponsors]]
-name = "The Kavli Foundation"
-logo = "kavli-foundation.png"
-url = "https://www.kavlifoundation.org"
-
-[[params.sponsors]]
-name = "RadiaBeam"
-logo = "radiabeam.png"
-url = "https://radiabeam.com"
-
-[[params.sponsors]]
-name = "Stanford School of Humanities and Sciences"
-logo = "stanford-humsci.png"
-url = "https://humsci.stanford.edu"
+# of; the line of thanks above them is sponsors_note, near the top.
+# Order: the Stanford hosts first, then UTK, RadiaBeam, and Kavli. `logo` is a
+# file in static/logos/row/, where every mark is trimmed and weighted to sit
+# beside the others.
 
 [[params.sponsors]]
 name = "Stanford Physics Department"
@@ -89,9 +78,24 @@ logo = "stanford-physics.png"
 url = "https://physics.stanford.edu"
 
 [[params.sponsors]]
+name = "Stanford School of Humanities and Sciences"
+logo = "stanford-humsci.png"
+url = "https://humsci.stanford.edu"
+
+[[params.sponsors]]
 name = "University of Tennessee, Knoxville, Department of Physics and Astronomy"
 logo = "utk-physics-astronomy.png"
 url = "https://physics.utk.edu"
+
+[[params.sponsors]]
+name = "RadiaBeam"
+logo = "radiabeam.png"
+url = "https://radiabeam.com"
+
+[[params.sponsors]]
+name = "The Kavli Foundation"
+logo = "kavli-foundation.png"
+url = "https://www.kavlifoundation.org"
 
 [[params.social]]
 name = "Instagram"

@@ -774,6 +774,49 @@ body > .header,
   }
 }
 
+/* ---- a row of sponsor logos in a description ---------------------------- */
+/* indico/sponsors.html. The general table rules above would make this a
+   transparent grid of fixed columns that stacks on a phone, and give every
+   image a paragraph of air beneath it; a logo row wants to wrap like words.
+   The panel is the cream of the light skin as a literal, not a token, so the
+   dark sheet keeps it: these logos are drawn for a light ground and two have
+   no reversed version. On the light skin it is the page and vanishes; on the
+   dark one it is a card. Keyed on the logos' URL, as the photographs are. */
+.confBodyBox .editor-output table:has(img[src*="/logos/row/"]) {
+  display: block !important;
+  background: rgb(245, 240, 225) !important;   /* the cream, spelled so
+     render/indico-dark.mjs's leak check knows it is meant */
+  padding: 0.6rem clamp(0.9rem, 2.5vw, 1.4rem) !important;
+  border-radius: 3px;
+  table-layout: auto;
+}
+.confBodyBox .editor-output table:has(img[src*="/logos/row/"]) tbody {
+  display: block !important;
+}
+.confBodyBox .editor-output table:has(img[src*="/logos/row/"]) tr {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(1.25rem, 3vw, 2.25rem);
+  border: 0 !important;
+}
+.confBodyBox .editor-output table:has(img[src*="/logos/row/"]) td {
+  display: block !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.confBodyBox .editor-output img[src*="/logos/row/"] {
+  height: 64px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+.confBodyBox .editor-output a:has(> img[src*="/logos/row/"]):hover img { opacity: 0.72; }
+@media (max-width: 820px) {
+  .confBodyBox .editor-output img[src*="/logos/row/"] { height: 52px !important; }
+}
+
 /* ---- the date / location grid ------------------------------------------- */
 /* Indico lays these out as side-by-side columns; stacking them full width
    turns them into the poster's ruled rows. */
