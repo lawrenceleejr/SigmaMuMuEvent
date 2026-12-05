@@ -39,5 +39,5 @@ enableRobotsTXT = true
   # an Apple Developer account's MusicKit key, in the browser, offline. The
   # token ships in the page -- that is how MusicKit works -- and is locked to
   # this site's address, so it is not a secret.
-  music_playlist = ""
+  music_playlist = "https://music.apple.com/us/playlist/dpf-2026-background-music/pl.u-1K7asqX71P"
   music_token = ""
