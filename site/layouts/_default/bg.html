@@ -178,12 +178,18 @@
   /* The music, in the bar with everything else: quiet outlined buttons beside
      the one solid one, and the song that is on in the muted voice of the hint.
      Nothing of it is on the screen itself while presenting. */
-  #player { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+  #player { display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 0 1 auto; }
+  /* Buttons never wrap their labels: the announcement field is the one thing
+     in the bar that gives up width, then the song title, then the hint. */
+  #fs, .m-btn { white-space: nowrap; flex: none; }
+  #say-input { min-width: 12rem; }
   #player[hidden] { display: none; }
   .m-btn { background: none; color: var(--ink); border: 1px solid rgba({{ $ink }}, 0.24); }
   .m-btn[aria-pressed="false"] { color: var(--muted); }
+  #bar .m-btn:hover { color: var(--ink); }
   #m-now {
-    max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    flex: 0 1 auto; min-width: 0;
+    max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     color: var(--muted); font-size: 0.82rem; letter-spacing: 0.02em;
   }
   #m-now:empty { display: none; }
@@ -203,6 +209,9 @@
   #dock iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 10px; }
   .hint { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.04em; }
   @media (max-width: 700px) { .hint { display: none; } }
+  /* With the full player in the bar there is no room for the hint as well
+     until the screen is wide; the bar says it again whenever it is back. */
+  @media (max-width: 1500px) { body:has(#m-play:not([hidden])) .hint { display: none; } }
 
   /* Held in portrait — a phone, not the room screen. The type is sized off
      the width, which on a tall frame leaves it far too small to read, so it
