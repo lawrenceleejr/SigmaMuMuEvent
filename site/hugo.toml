@@ -24,3 +24,20 @@ enableRobotsTXT = true
   # The token is a public site identifier, not a secret. Blank it to switch
   # the beacon off; the tag disappears from the built pages entirely.
   cloudflare_analytics_token = "a2404cc8fdd04d4d81b1abdada7e1eb2"
+
+  # The music on the presenter screens, /bg1 and /bg2.
+  #
+  # music_playlist: the playlist's share link -- in Music, the playlist's
+  # ... menu > Share Playlist > Copy Link -- which looks like
+  # https://music.apple.com/us/playlist/name/pl.u-xxxxxxxx. Only a shared
+  # playlist has a link Apple will play outside your own library.
+  #
+  # music_token: blank plays the list in Apple's own embedded player, which
+  # cannot shuffle. A MusicKit developer token turns on the full player:
+  # shuffle on from the first song, Play / Skip / Shuffle in the bar, and the
+  # Full screen button starting it. tools/musickit-token.html makes one from
+  # an Apple Developer account's MusicKit key, in the browser, offline. The
+  # token ships in the page -- that is how MusicKit works -- and is locked to
+  # this site's address, so it is not a secret.
+  music_playlist = ""
+  music_token = ""

@@ -166,15 +166,41 @@
   }
   #say-input::placeholder { color: var(--muted); }
   #say-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-  #fs, #music {
+  #fs, .m-btn {
     padding: 0.65em 1.4em;
     background: var(--ink); color: var(--paper);
     border: 0; border-radius: 0; cursor: pointer;
     font-family: var(--sans); font-size: 0.82rem; font-weight: 700;
     letter-spacing: 0.14em; text-transform: uppercase;
   }
-  #fs:hover, #music:hover { background: var(--accent); color: var(--ink); }
-  #music { background: none; color: var(--ink); border: 1px solid rgba({{ $ink }}, 0.24); }
+  #fs:hover, .m-btn:hover { background: var(--accent); color: var(--ink); }
+
+  /* The music, in the bar with everything else: quiet outlined buttons beside
+     the one solid one, and the song that is on in the muted voice of the hint.
+     Nothing of it is on the screen itself while presenting. */
+  #player { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+  #player[hidden] { display: none; }
+  .m-btn { background: none; color: var(--ink); border: 1px solid rgba({{ $ink }}, 0.24); }
+  .m-btn[aria-pressed="false"] { color: var(--muted); }
+  #m-now {
+    max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--muted); font-size: 0.82rem; letter-spacing: 0.02em;
+  }
+  #m-now:empty { display: none; }
+
+  /* Apple's embedded player, for a page without a MusicKit token. Hidden by
+     visibility rather than display or removal, so a playing frame keeps
+     playing while the bar is closed and the room is looking at the screen. */
+  #dock {
+    position: fixed; z-index: 5; right: 1.2rem; bottom: 4.6rem;
+    width: min(26rem, calc(100vw - 2.4rem)); height: min(450px, 62vh);
+    visibility: hidden; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.55);
+  }
+  body.dock-open #dock { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 0.2s ease; }
+  body.present #dock { visibility: hidden; opacity: 0; pointer-events: none; }
+  #dock iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 10px; }
   .hint { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.04em; }
   @media (max-width: 700px) { .hint { display: none; } }
 
@@ -199,6 +225,8 @@
     #mark { width: 17vw; height: 8vh; top: 4vh; right: 5vw; }
     #say-wrap { padding: 0 5vw; }
     #bar { flex-wrap: wrap; }
+    #m-now { max-width: 60vw; }
+    #dock { bottom: 8.6rem; }
   }
 </style>
 </head>
@@ -229,24 +257,42 @@
   <input id="say-input" type="text" autocomplete="off" spellcheck="false"
          placeholder="Announcement — e.g. Back at 10:45, Parallel B moved to Redwood">
   <button id="fs" type="button">Full screen</button>
-  <button id="music" type="button" hidden>Music: on</button>
+  <div id="player" hidden>
+    <button id="m-play" class="m-btn" type="button">Play</button>
+    <button id="m-next" class="m-btn" type="button">Skip</button>
+    <button id="m-shuf" class="m-btn" type="button" aria-pressed="true">Shuffle: on</button>
+    <button id="m-open" class="m-btn" type="button" aria-expanded="false" aria-controls="dock" hidden>Playlist</button>
+    <span id="m-now" aria-live="polite"></span>
+  </div>
   <span class="hint">Tap or press Esc to come back</span>
 </div>
 
-{{ with .Params.music_playlist }}
-{{ if $.Params.music_token }}
-<!-- Apple Music. Only loaded when this page has been given a developer token
-     and a playlist; blank either and nothing here is emitted at all. -->
+{{/* Music. The playlist is set once in hugo.toml and either screen may
+     override it. It is the playlist's share link from the Music app (Share
+     Playlist > Copy Link), or just its pl.xxxx id. A token switches the page
+     from Apple's embed to the full player; see site/static/js/music.js. */}}
+{{ $pl := .Params.music_playlist | default site.Params.music_playlist }}
+{{ $tok := .Params.music_token | default site.Params.music_token }}
+{{ with $pl }}
+  {{ $path := printf "/us/playlist/%s" . }}
+  {{ if hasPrefix . "http" }}{{ $path = (urls.Parse .).Path }}{{ end }}
+  {{ $parts := split (strings.Trim $path "/") "/" }}
+  {{ $id := index (last 1 $parts) 0 }}
+  {{ if not (hasPrefix $id "pl.") }}
+    {{ warnf "music_playlist %q does not end in a pl.xxxx id: Apple only plays shared playlists. In Music, Share Playlist > Copy Link." . }}
+  {{ end }}
+<div id="dock"></div>
 <!-- No jsonify: Go's templates already escape a string into a JS string
-     literal inside a script block, and jsonifying first quotes it twice, so
-     the token would reach Apple with quote marks inside it. -->
+     literal inside a script block, and jsonifying first quotes it twice. -->
 <script>window.SMM_MUSIC = {
-  token: {{ $.Params.music_token }},
-  playlist: {{ . }},
+  playlist: {{ $id }},
+  storefront: {{ index $parts 0 }},
+  embed: {{ printf "https://embed.music.apple.com%s?theme=%s" $path (cond (eq $.Params.theme "light") "light" "dark") }},
+  token: {{ $tok }},
   name: {{ site.Title }}
 };</script>
-<script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js" async></script>
-{{ end }}
+<script src="{{ "js/music.js" | relURL }}"></script>
+  {{ with $tok }}<script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js" async></script>{{ end }}
 {{ end }}
 {{ if eq .Params.diagram false }}
 <script>window.SMM_BG_DIAGRAM = false;</script>

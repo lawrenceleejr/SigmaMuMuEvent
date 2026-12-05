@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MusicKit token</title>
+<!--
+  Makes the MusicKit developer token that turns on the full music player on
+  the presenter screens (site/static/js/music.js).
+
+  Open this file straight from disk: double-click it. Nothing is loaded from
+  anywhere and nothing is sent anywhere -- the key is read and the token is
+  signed by the browser's own Web Crypto, on this machine. That is the point
+  of it being a file rather than a page on the site.
+
+  You need, from an Apple Developer account (developer.apple.com/account):
+    * the Team ID           -- Membership details
+    * a MusicKit key        -- Certificates, IDs & Profiles > Keys > +, tick
+                               MusicKit; download the AuthKey_XXXXXXXXXX.p8
+                               (Apple lets you download it once)
+    * that key's Key ID     -- the ten characters in the file name
+
+  The token is a JWT signed ES256 with that key: {alg, kid} in the header,
+  {iss: Team ID, iat, exp, origin} in the body. Apple accepts up to six
+  months. "origin" locks it to the listed web addresses, so a copy lifted out
+  of the page is no use anywhere else.
+-->
+<style>
+  :root { --paper: #f5f0e1; --ink: #201e1d; --accent: #ec3013; --muted: #605d5d;
+          --rule: rgba(32, 30, 29, 0.18); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 16px/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 0.4rem; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); margin: 0 0 2rem; }
+  label { display: block; margin: 1.2rem 0 0.35rem; font-size: 0.78rem; font-weight: 700;
+          letter-spacing: 0.14em; text-transform: uppercase; }
+  .why { display: block; font-weight: 400; letter-spacing: 0; text-transform: none;
+         color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
+  input, textarea { width: 100%; padding: 0.55rem 0.7rem; font: inherit; color: var(--ink);
+         background: #fffdf6; border: 1px solid var(--rule); border-radius: 0; }
+  textarea { font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button { margin-top: 1.6rem; padding: 0.7em 1.5em; background: var(--ink); color: var(--paper);
+           border: 0; font: 700 0.82rem Archivo, Arial, sans-serif; letter-spacing: 0.14em;
+           text-transform: uppercase; cursor: pointer; }
+  button:hover { background: var(--accent); }
+  #out { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+  #out[hidden] { display: none; }
+  #err { color: var(--accent); font-weight: 700; margin-top: 1rem; }
+  pre { white-space: pre-wrap; word-break: break-all; background: #fffdf6; padding: 0.8rem;
+        border: 1px solid var(--rule); font-size: 0.78rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MusicKit token</h1>
+  <p class="lede">For the music player on the presenter screens. Signed here, in this browser;
+    your key is never sent anywhere.</p>
+
+  <label for="team">Team ID <span class="why">Apple Developer account &rsaquo; Membership details</span></label>
+  <input id="team" autocomplete="off" spellcheck="false" placeholder="e.g. A1B2C3D4E5">
+
+  <label for="kid">Key ID <span class="why">the ten characters in AuthKey_XXXXXXXXXX.p8</span></label>
+  <input id="kid" autocomplete="off" spellcheck="false" placeholder="e.g. 9Z8Y7X6W5V">
+
+  <label for="file">MusicKit key (.p8) <span class="why">choose the file, or paste its contents below</span></label>
+  <input id="file" type="file" accept=".p8,text/plain">
+  <textarea id="pem" rows="5" spellcheck="false" placeholder="-----BEGIN PRIVATE KEY-----&#10;…&#10;-----END PRIVATE KEY-----"></textarea>
+
+  <label for="days">Good for (days) <span class="why">at most 182; long enough to get past the event</span></label>
+  <input id="days" type="number" min="1" max="182" value="60">
+
+  <label for="origins">Works on <span class="why">web addresses, one per line; the token is refused anywhere else</span></label>
+  <textarea id="origins" rows="2" spellcheck="false">https://hepalumni.muoncollider.us
+http://localhost:1313</textarea>
+
+  <button id="go" type="button">Make token</button>
+  <div id="err" role="alert"></div>
+
+  <section id="out" hidden>
+    <label>Token</label>
+    <pre id="token"></pre>
+    <p class="meta" id="meta"></p>
+    <label>For site/hugo.toml</label>
+    <pre id="line"></pre>
+    <button id="copy" type="button">Copy the line</button>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var err = $('err');
+
+  if (!(window.crypto && crypto.subtle)) {
+    err.textContent = 'This browser will not sign here. Open the file in Safari or Chrome directly from disk.';
+    $('go').disabled = true;
+    return;
+  }
+
+  $('file').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    f.text().then(function (t) { $('pem').value = t.trim(); });
+  });
+
+  function b64url(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlText(str) { return b64url(new TextEncoder().encode(str)); }
+  function pkcs8(pem) {
+    var body = pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+    var bin = atob(body), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out.buffer;
+  }
+
+  $('go').addEventListener('click', function () {
+    err.textContent = '';
+    var team = $('team').value.trim(), kid = $('kid').value.trim(), pem = $('pem').value.trim();
+    var days = Math.min(182, Math.max(1, parseInt($('days').value, 10) || 60));
+    var origins = $('origins').value.split(/\s+/).filter(Boolean);
+    if (!/^[A-Z0-9]{10}$/.test(team)) { err.textContent = 'The Team ID is ten letters and digits.'; return; }
+    if (!/^[A-Z0-9]{10}$/.test(kid)) { err.textContent = 'The Key ID is ten letters and digits.'; return; }
+    if (pem.indexOf('PRIVATE KEY') < 0) { err.textContent = 'That does not look like the .p8 key.'; return; }
+
+    var iat = Math.floor(Date.now() / 1000), exp = iat + days * 86400;
+    var head = b64urlText(JSON.stringify({ alg: 'ES256', kid: kid, typ: 'JWT' }));
+    var claims = { iss: team, iat: iat, exp: exp };
+    if (origins.length) claims.origin = origins;
+    var input = head + '.' + b64urlText(JSON.stringify(claims));
+
+    var key;
+    try { key = pkcs8(pem); } catch (e) { err.textContent = 'The key would not decode.'; return; }
+    crypto.subtle.importKey('pkcs8', key, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign'])
+      // Web Crypto returns the signature as r||s, which is exactly the form a
+      // JWT wants -- no DER to unwrap.
+      .then(function (k) { return crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, k, new TextEncoder().encode(input)); })
+      .then(function (sig) {
+        var token = input + '.' + b64url(new Uint8Array(sig));
+        $('token').textContent = token;
+        $('meta').textContent = 'Good until ' + new Date(exp * 1000).toDateString() +
+          (origins.length ? ', on ' + origins.join(', ') : ', anywhere') + '.';
+        $('line').textContent = 'music_token = "' + token + '"';
+        $('out').hidden = false;
+      })
+      .catch(function () { err.textContent = 'That key would not sign. Check it is the MusicKit .p8 file.'; });
+  });
+
+  $('copy').addEventListener('click', function () {
+    var t = $('line').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+      .then(function () { $('copy').textContent = 'Copied'; },
+            function () { getSelection().selectAllChildren($('line')); });
+  });
+})();
+</script>
+</body>
+</html>

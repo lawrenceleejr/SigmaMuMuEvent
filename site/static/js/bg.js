@@ -828,56 +828,10 @@
   input.addEventListener('input', fitSoon);
 
   /* ---- music ------------------------------------------------------------ */
-  /* Apple Music, and only if this page has been given a developer token and a
-     playlist. The plain embed.music.apple.com iframe cannot do what was asked:
-     it has no shuffle, and being cross-origin it cannot be told to start from
-     out here — the listener has to press play inside it. MusicKit can do both,
-     at the cost of a token.
-
-     Full-length playback needs whoever is at the machine to be signed in to an
-     Apple Music subscription; without one Apple serves previews or refuses.
-     Everything below fails quietly: the screen is the point, and a room should
-     not be looking at a stack trace because the wifi ate a token. */
-  var music = (function () {
-    var cfg = window.SMM_MUSIC;
-    if (!cfg || !cfg.token || !cfg.playlist) return null;
-    var kit = null, on = true;
-
-    document.addEventListener('musickitloaded', function () {
-      try {
-        MusicKit.configure({
-          developerToken: cfg.token,
-          app: { name: cfg.name || 'sigma mu mu', build: '1' },
-        }).then(function (m) { kit = m; }, function () {});
-      } catch (e) {}
-    });
-
-    // authorize() opens Apple's sign-in window, so it has to be the first
-    // thing a click does — after an await the browser no longer counts the
-    // gesture and the window is blocked.
-    function begin() {
-      if (!kit) return Promise.reject();
-      return kit.isAuthorized ? Promise.resolve() : kit.authorize();
-    }
-    return {
-      enabled: function () { return on; },
-      toggle: function () {
-        on = !on;
-        if (!on) { this.stop(); } else { begin().catch(function () {}); }
-        return on;
-      },
-      start: function () {
-        if (!on || !kit) return;
-        begin()
-          .then(function () { return kit.setQueue({ playlist: cfg.playlist, startPlaying: false }); })
-          .then(function () { kit.shuffleMode = 1; return kit.play(); })
-          .catch(function () {});
-      },
-      stop: function () {
-        try { if (kit && kit.isPlaying) kit.pause(); } catch (e) {}
-      },
-    };
-  })();
+  /* site/static/js/music.js, loaded before this. It sets window.SMMMusic only
+     when the page has a playlist; everything here asks for it at the moment
+     of use, so music.js can load in any order relative to this file. */
+  function music() { return window.SMMMusic || null; }
 
   /* ---- presenting ------------------------------------------------------- */
   /* iPhone Safari has no Fullscreen API — not on the document element, not
@@ -900,7 +854,7 @@
     var el = document.documentElement;
     var req = el.requestFullscreen || el.webkitRequestFullscreen;
     if (req) { try { req.call(el); } catch (e) { /* denied is fine — the chrome is gone anyway */ } }
-    if (music) music.start();          // before any await, so the gesture counts
+    if (music()) music().start();      // inside the click, so Apple's sign-in may open
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     // On a later tick, or the click that started this would end it.
     setTimeout(function () { document.addEventListener('click', leaveOnTap, true); }, 0);
@@ -908,7 +862,6 @@
 
   function leave() {
     presenting = false;
-    if (music) music.stop();
     body.classList.remove('present');
     document.removeEventListener('click', leaveOnTap, true);
     if (isFull()) {
@@ -926,16 +879,11 @@
 
   btn.addEventListener('click', function () { if (presenting) leave(); else enter(); });
 
-  var mbtn = document.getElementById('music');
-  if (mbtn && music) {
-    mbtn.hidden = false;
-    // Pressing it before the room fills gets Apple's sign-in out of the way.
-    mbtn.addEventListener('click', function () {
-      mbtn.textContent = music.toggle() ? 'Music: on' : 'Music: off';
-    });
-  }
   document.addEventListener('keydown', function (e) {
-    if (presenting && (e.key === 'Escape' || e.key === 'Esc')) leave();
+    if (!presenting) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { leave(); return; }
+    // Space and the right arrow reach the music while the bar is gone.
+    if (music() && music().key(e)) e.preventDefault();
   });
   // Where full screen is real, Esc is handled by the browser: follow it out.
   function followBrowser() { if (presenting && !isFull()) leave(); }

@@ -12,13 +12,8 @@ params:
   tagline: "Cocktail hour × Research fair"
   where: "Sunday 13 December 2026 · 4:30–6:30 p.m."
   url: "hepalumni.muoncollider.us"
-  # Apple Music, off until both of these are filled in. Shuffle and starting
-  # playback from the Full screen button both need MusicKit rather than the
-  # plain iframe embed, and MusicKit needs a developer token — a JWT signed
-  # with a MusicKit key from an Apple Developer account. See the README.
-  # The playlist is its catalogue id, the pl.xxxxxxxx in its share link.
-  music_token: ""
-  music_playlist: ""
+  # Music: the playlist and token are set once, in hugo.toml. Either can be
+  # overridden here with music_playlist / music_token.
   # The nine hand-drawn lines of the VBF diagram, arising out of the field.
   # false leaves the page as the website's field and nothing else.
   diagram: true

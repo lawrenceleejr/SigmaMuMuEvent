@@ -11,13 +11,8 @@ params:
   heading: "US Muon Collider<br>Collaboration Meeting"
   where: "Stanford, Dec. 13–16, 2026"
   url: "indico.muoncollider.us/e/usmcc2026"
-  # Apple Music, off until both of these are filled in. Shuffle and starting
-  # playback from the Full screen button both need MusicKit rather than the
-  # plain iframe embed, and MusicKit needs a developer token — a JWT signed
-  # with a MusicKit key from an Apple Developer account. See the README.
-  # The playlist is its catalogue id, the pl.xxxxxxxx in its share link.
-  music_token: ""
-  music_playlist: ""
+  # Music: the playlist and token are set once, in hugo.toml. Either can be
+  # overridden here with music_playlist / music_token.
   # The room this is for: lights down, projector on.
   theme: dark
   # The nine hand-drawn lines of the VBF diagram, held still in the middle.

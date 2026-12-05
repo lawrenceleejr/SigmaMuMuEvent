@@ -37,32 +37,43 @@ and a tap, a click or Esc brings it back.
 
 #### Music
 
-The same press that goes full screen can start an Apple Music playlist,
-shuffled. Both parameters in `site/content/bg.md` are blank, and while they
-are blank nothing is loaded, no button appears and the page is exactly what it
-was:
+Both screens can play one playlist, set once in `site/hugo.toml`:
 
-    params:
-      music_token: ""      # a MusicKit developer token
-      music_playlist: ""   # pl.xxxxxxxx, out of the playlist's share link
+    music_playlist = "https://music.apple.com/us/playlist/name/pl.u-xxxxxxxx"
+    music_token = ""
 
-The plain `embed.music.apple.com` iframe cannot do this — it has no shuffle,
-and being cross-origin it cannot be told to start from outside, somebody has
-to press play inside it. MusicKit can do both and wants a developer token in
-exchange: a JWT signed with a MusicKit private key from an Apple Developer
-account, good for up to six months. It is not a secret the way a password is
-— it ships in the page, which is how MusicKit works — but it is tied to that
-account, so give it the shortest life you can live with.
+The link is the playlist's **Share Playlist > Copy Link** from the Music app.
+Only a shared playlist has one Apple will play outside your own library; the
+build warns if the link does not end in a `pl.` id. Either screen can override
+either setting in its own front matter.
 
-Two things to know before leaning on it in a room. Full-length playback needs
-whoever is at the machine to be signed in to an Apple Music subscription;
-MusicKit asks on the first press, and without a subscription Apple serves
-previews or refuses. And you can get that sign-in out of the way before the
-room fills by pressing **Music** in the bar once — it authorizes without
-starting anything.
+With the token blank, a **Playlist** button in the bar opens Apple's own
+embedded player. It plays the list, with full songs for whoever is signed in
+to Apple Music in that browser. It cannot shuffle, and nothing outside it can
+press play: Apple's embed takes no shuffle setting, and it is a cross-origin
+frame.
 
-Everything fails quietly: a bad token, a refused sign-in, or Apple's CDN being
-unreachable all leave the screen exactly as it was.
+With a token, the page becomes the full player (`site/static/js/music.js`).
+**Play**, **Skip**, and **Shuffle** sit in the bar beside the song that is on.
+Shuffle is on from the first song and the list repeats. **Full screen** starts
+it, and Space and the right arrow work while presenting.
+
+The token is a MusicKit developer token, a JWT signed with a MusicKit key
+from an Apple Developer account. Open `tools/musickit-token.html` straight
+from disk and it makes one in the browser, offline: Team ID, Key ID, the
+`.p8` file, and how long it should last (Apple allows six months). The token
+ships in the page, which is how MusicKit works, and its `origin` claim locks
+it to the site's address, so a copy lifted out of the page is no use
+elsewhere.
+
+Full-length playback needs whoever is at the machine to be signed in to an
+Apple Music subscription; MusicKit asks on the first press. Press **Play** once
+before the room fills to get that out of the way.
+
+Leaving full screen does not stop the music. A tap to bring the bar back is
+the commonest thing anyone does to this screen, and it should not silence the
+room; **Pause** is in the bar. Everything fails quietly: a bad token, a refused
+sign-in, or Apple's CDN out of reach all leave the screen as it was.
 
 Presenting is the page's own state, not the Fullscreen API's. iPhone Safari has
 no Fullscreen API — not on the document element, not prefixed — so a mode that
