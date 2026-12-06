@@ -15,8 +15,8 @@
  *   this browser gets full songs, but it cannot shuffle and nothing outside it
  *   can press its play button: Apple's embed takes no shuffle setting, and it
  *   is a cross-origin frame. Nor does it say what it is playing -- it posts
- *   nothing to the page -- so there is no song in the corner either. Fill in
- *   a token and the same page becomes the
+ *   nothing to the page -- so while presenting the frame itself goes in the
+ *   corner, clipped to the song and its buttons. Fill in a token and the same page becomes the
  *   player above. tools/musickit-token.html makes one.
  *
  * Leaving full screen does not stop the music. A tap to bring the bar back is
@@ -47,16 +47,32 @@
         var f = document.createElement('iframe');
         f.src = cfg.embed;
         f.title = 'Apple Music playlist';
+        f.width = 660; f.height = 450;
         f.allow = 'autoplay *; encrypted-media *; clipboard-write';
         f.setAttribute('sandbox', 'allow-forms allow-popups allow-same-origin allow-scripts ' +
           'allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
         dock.appendChild(f);
         loaded = true;
+        document.body.classList.add('dock-loaded');
+        fit();
       }
       // Hidden, never removed: a removed frame stops the music it is playing.
       var shown = document.body.classList.toggle('dock-open');
       open.setAttribute('aria-expanded', shown ? 'true' : 'false');
     });
+    /* The two scales. Setting up, the whole player as large as fits above the
+       bar, never past Apple's own size. Presenting, the slice at about a sixth
+       of the screen's height -- small, but the song has to be readable from
+       the room, and the buttons pressable from the laptop. */
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var ds = Math.min(1, (w - 38) / 660, (h * 0.62) / 450);
+      var ms = Math.max(0.75, Math.min(1.3, (h * 0.17) / 170));
+      dock.style.setProperty('--dock-s', ds.toFixed(3));
+      dock.style.setProperty('--mini-s', ms.toFixed(3));
+    }
+    fit();
+    window.addEventListener('resize', fit);
     window.SMMMusic = { start: function () {}, key: function () { return false; } };
     return;
   }

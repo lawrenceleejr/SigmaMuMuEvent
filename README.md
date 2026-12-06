@@ -53,6 +53,15 @@ to Apple Music in that browser. It cannot shuffle, and nothing outside it can
 press play: Apple's embed takes no shuffle setting, and it is a cross-origin
 frame.
 
+While presenting, that same player sits small in the bottom-right corner
+under Apple's wordmark, clipped to the song, its progress, and its buttons,
+so the room can see what is on and you can pause or skip from it without
+leaving full screen. Open **Playlist** and press play there first; the corner
+shows the player you started. It is the one frame, never moved or resized,
+because either would restart the music -- only how much of it shows changes.
+The crop is measured against Apple's layout at 660 x 450; if Apple redesigns
+its embed, the corner may need new numbers in `bg.html`.
+
 With a token, the page becomes the full player (`site/static/js/music.js`).
 **Play**, **Skip**, and **Shuffle** sit in the bar, and the song that is on
 shows small in the screen's bottom-right corner, title over artist under
