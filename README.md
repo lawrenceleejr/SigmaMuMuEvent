@@ -54,7 +54,11 @@ press play: Apple's embed takes no shuffle setting, and it is a cross-origin
 frame.
 
 With a token, the page becomes the full player (`site/static/js/music.js`).
-**Play**, **Skip**, and **Shuffle** sit in the bar beside the song that is on.
+**Play**, **Skip**, and **Shuffle** sit in the bar, and the song that is on
+shows small in the screen's bottom-right corner, title over artist under
+Apple's wordmark, only while it is playing and never over an announcement.
+Apple's embed cannot do that: it posts nothing to the page about what it is
+playing.
 Shuffle is on from the first song and the list repeats. **Full screen** starts
 it, and Space and the right arrow work while presenting.
 

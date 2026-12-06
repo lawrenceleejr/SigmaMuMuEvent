@@ -5,7 +5,8 @@
  * been given:
  *
  *   With a MusicKit developer token -- the real player. Play, Skip, and
- *   Shuffle in the bar, the song that is on beside them, shuffle on from the
+ *   Shuffle in the bar, the song that is on in the screen's bottom-right
+ *   corner with Apple's wordmark over it, shuffle on from the
  *   start, the whole list on repeat, and the Full screen button starting it
  *   all with one press. Space and the right arrow work while presenting.
  *
@@ -13,7 +14,9 @@
  *   button. It plays the list, and whoever is signed in to Apple Music in
  *   this browser gets full songs, but it cannot shuffle and nothing outside it
  *   can press its play button: Apple's embed takes no shuffle setting, and it
- *   is a cross-origin frame. Fill in a token and the same page becomes the
+ *   is a cross-origin frame. Nor does it say what it is playing -- it posts
+ *   nothing to the page -- so there is no song in the corner either. Fill in
+ *   a token and the same page becomes the
  *   player above. tools/musickit-token.html makes one.
  *
  * Leaving full screen does not stop the music. A tap to bring the bar back is
@@ -28,7 +31,7 @@
   if (!cfg || !cfg.playlist) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  var group = $('player'), now = $('m-now');
+  var group = $('player');
 
   /* ---- without a token: Apple's embed ----------------------------------- */
   if (!cfg.token) {
@@ -37,7 +40,6 @@
     group.hidden = false;
     open.hidden = false;
     $('m-play').hidden = $('m-next').hidden = $('m-shuf').hidden = true;
-    now.hidden = true;
     open.addEventListener('click', function () {
       // The frame is only fetched the first time it is asked for, so a page
       // nobody plays music from never talks to Apple.
@@ -69,7 +71,12 @@
     shuf.textContent = shuffle ? 'Shuffle: on' : 'Shuffle: off';
     shuf.setAttribute('aria-pressed', shuffle ? 'true' : 'false');
     var it = kit && kit.nowPlayingItem;
-    now.textContent = it ? it.title + (it.artistName ? ' — ' + it.artistName : '') : '';
+    if (it) {
+      $('np-title').textContent = it.title || '';
+      $('np-artist').textContent = it.artistName || '';
+    }
+    // Paused music is not "now playing"; the corner empties until it resumes.
+    document.body.classList.toggle('np-on', !!(it && playing));
   }
 
   document.addEventListener('musickitloaded', function () {

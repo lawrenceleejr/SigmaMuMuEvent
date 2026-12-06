@@ -187,12 +187,33 @@
   .m-btn { background: none; color: var(--ink); border: 1px solid rgba({{ $ink }}, 0.24); }
   .m-btn[aria-pressed="false"] { color: var(--muted); }
   #bar .m-btn:hover { color: var(--ink); }
-  #m-now {
-    flex: 0 1 auto; min-width: 0;
-    max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    color: var(--muted); font-size: 0.82rem; letter-spacing: 0.02em;
+
+  /* The song that is on, in the free corner -- the mark holds the top right,
+     the announcement the bottom middle. Set like the footline it sits across
+     from: the title in the ink, the artist in the muted voice, sized off the
+     height, and Apple's wordmark above them in the muted voice too, as the
+     credit rather than a badge. Only while something is actually playing,
+     and out of the way of an announcement, which matters more. */
+  #np {
+    position: fixed; z-index: 3; right: 4.4vw; bottom: calc(5.2vh + 4.6rem);
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.55vh;
+    max-width: 34vw; text-align: right; pointer-events: none;
+    opacity: 0; transition: opacity 0.5s ease, bottom 0.25s ease;
   }
-  #m-now:empty { display: none; }
+  body.present #np { bottom: 5.2vh; }
+  body.np-on #np { opacity: 1; }
+  body.has-say #np { opacity: 0; }
+  .np-logo {
+    width: 7.4vh; height: 1.4vh; margin-bottom: 0.35vh;
+    background: var(--muted);
+    -webkit-mask: url({{ "img/apple-music-wordmark.svg" | relURL }}) no-repeat right center / contain;
+    mask: url({{ "img/apple-music-wordmark.svg" | relURL }}) no-repeat right center / contain;
+  }
+  #np-title, #np-artist {
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  #np-title { font-size: 2.1vh; font-weight: 600; letter-spacing: 0.005em; }
+  #np-artist { font-size: 1.8vh; color: var(--muted); }
 
   /* Apple's embedded player, for a page without a MusicKit token. Hidden by
      visibility rather than display or removal, so a playing frame keeps
@@ -234,7 +255,7 @@
     #mark { width: 17vw; height: 8vh; top: 4vh; right: 5vw; }
     #say-wrap { padding: 0 5vw; }
     #bar { flex-wrap: wrap; }
-    #m-now { max-width: 60vw; }
+    #np { max-width: 60vw; right: 5vw; }
     #dock { bottom: 8.6rem; }
   }
 </style>
@@ -271,7 +292,6 @@
     <button id="m-next" class="m-btn" type="button">Skip</button>
     <button id="m-shuf" class="m-btn" type="button" aria-pressed="true">Shuffle: on</button>
     <button id="m-open" class="m-btn" type="button" aria-expanded="false" aria-controls="dock" hidden>Playlist</button>
-    <span id="m-now" aria-live="polite"></span>
   </div>
   <span class="hint">Tap or press Esc to come back</span>
 </div>
@@ -291,6 +311,11 @@
     {{ warnf "music_playlist %q does not end in a pl.xxxx id: Apple only plays shared playlists. In Music, Share Playlist > Copy Link." . }}
   {{ end }}
 <div id="dock"></div>
+<div id="np" aria-live="polite">
+  <span class="np-logo" role="img" aria-label="Apple Music"></span>
+  <span id="np-title"></span>
+  <span id="np-artist"></span>
+</div>
 <!-- No jsonify: Go's templates already escape a string into a JS string
      literal inside a script block, and jsonifying first quotes it twice. -->
 <script>window.SMM_MUSIC = {
