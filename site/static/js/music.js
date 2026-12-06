@@ -73,6 +73,39 @@
     }
     fit();
     window.addEventListener('resize', fit);
+
+    /* Keep the announcement clear of the player. Whenever the player is on
+       screen -- the corner card while presenting, the whole thing while open
+       for setting up -- the announcement's band gives up the width from the
+       player's left edge to the right of the screen, plus a gutter. Mirrored
+       on the left when that keeps more than half the screen for the words,
+       so a centred announcement stays centred; otherwise only on the right. */
+    var wrap = $('dockwrap'), root = document.documentElement, last = '';
+    function reserve() {
+      var b = document.body.classList, w = window.innerWidth;
+      var shown = loaded && (b.contains('present') || b.contains('dock-open'));
+      var r = shown ? Math.round(w - wrap.getBoundingClientRect().left + w * 0.025) : 0;
+      // The announcement toggles a class on <body> too; only a real change
+      // of space is worth a refit, or the two would answer each other forever.
+      var key = r + 'x' + w;
+      if (key === last) return;
+      last = key;
+      if (r > 0) {
+        root.style.setProperty('--say-r', r + 'px');
+        if (2 * r < w * 0.5) root.style.setProperty('--say-l', r + 'px');
+        else root.style.removeProperty('--say-l');
+      } else {
+        root.style.removeProperty('--say-r');
+        root.style.removeProperty('--say-l');
+      }
+      // bg.js refits the announcement's type to the band it now has
+      document.dispatchEvent(new Event('smm:reserve'));
+    }
+    // Presenting and opening the player are both classes on <body>.
+    new MutationObserver(function () { requestAnimationFrame(reserve); })
+      .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', function () { requestAnimationFrame(reserve); });
+
     window.SMMMusic = { start: function () {}, key: function () { return false; } };
     return;
   }

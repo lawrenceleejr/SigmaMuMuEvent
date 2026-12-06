@@ -826,6 +826,8 @@
     requestAnimationFrame(function () { queued = false; fit(); });
   }
   input.addEventListener('input', fitSoon);
+  // music.js narrows the band when its player takes a corner of the screen
+  document.addEventListener('smm:reserve', fitSoon);
 
   /* ---- music ------------------------------------------------------------ */
   /* site/static/js/music.js, loaded before this. It sets window.SMMMusic only

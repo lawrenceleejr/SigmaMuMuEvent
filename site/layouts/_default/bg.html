@@ -131,12 +131,18 @@
   /* The announcement. Empty by default, so what is on screen is the banner. */
   #say-wrap {
     position: fixed; z-index: 3; left: 0; right: 0; bottom: 8vh;
-    display: none; justify-content: center; padding: 0 7vw;
+    display: none; justify-content: center;
+    /* The music player, when it is on screen, claims its corner and the
+       announcement keeps clear of it: music.js measures the player and sets
+       these. Centred while the player is the small corner card; while the
+       whole player is open for setting up it is too wide to mirror, so the
+       announcement takes the space to its left instead. */
+    padding: 0 var(--say-r, 7vw) 0 var(--say-l, 7vw);
     pointer-events: none;
   }
   body.has-say #say-wrap { display: flex; }
   #say {
-    max-width: 86vw;
+    max-width: min(86vw, 100%);
     font-weight: 800; line-height: 1.06; letter-spacing: -0.015em;
     text-align: center; text-wrap: balance;
   }
@@ -250,7 +256,6 @@
 
   body.present #dockwrap { right: 4.4vw; bottom: 5.2vh; }
   body.present.dock-loaded #dockwrap { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 0.2s ease; }
-  body.present.has-say #dockwrap { visibility: hidden; opacity: 0; pointer-events: none; }
   body.present #dock {
     width: calc(260px * var(--mini-s, 1)); height: calc(162px * var(--mini-s, 1));
     box-shadow: none;
@@ -287,7 +292,7 @@
     .lockup .mumu { font-size: 5.78vh; top: 1.42vh; left: 0.13vh; }
     .tagline { font-size: 2.6vw; }
     #mark { width: 17vw; height: 8vh; top: 4vh; right: 5vw; }
-    #say-wrap { padding: 0 5vw; }
+    #say-wrap { padding: 0 var(--say-r, 5vw) 0 var(--say-l, 5vw); }
     #bar { flex-wrap: wrap; }
     #np { max-width: 60vw; right: 5vw; }
     #dockwrap { bottom: 8.6rem; }
