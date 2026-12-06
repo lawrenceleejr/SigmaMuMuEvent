@@ -1599,6 +1599,58 @@ div.exclusivePopup .i-button:disabled:not(.borderless) {
 }
 .i-table tbody tr, .confBodyBox table tbody tr { border-top: 1px solid var(--smm-hair); }
 
+/* ---- the list of registration forms ------------------------------------- */
+/* Indico's .i-table-widget paints every cell a literal #555 inside a #dfdfdf
+   box -- right on white, and on the dark skin it sinks the form names into
+   the ground while the box glares. With two forms on the page the list is
+   something people read, so it is set as a table of rows: no box, a hairline
+   under each row, the form's name in the ink and a step up in weight because
+   it is what a reader is scanning for, the dates in the second-rank voice
+   with figures that line up, the head count quiet, and the buttons one width
+   so Register and Apply make a column. */
+.i-table-widget { border: 0 !important; border-radius: 0 !important; background: none !important; }
+.i-table-widget td, .i-table-widget th { color: var(--smm-ink) !important; border-color: var(--smm-hair) !important; }
+#regforms-list { width: 100% !important; border-collapse: collapse !important; }
+#regforms-list th, #regforms-list td {
+  padding: 0.85rem 1.25rem 0.85rem 0 !important;
+  vertical-align: middle !important;
+  text-align: left;
+}
+#regforms-list th:last-child, #regforms-list td:last-child { padding-right: 0 !important; text-align: right; }
+#regforms-list thead th { padding-top: 0 !important; padding-bottom: 0.6rem !important; }
+#regforms-list tbody tr { border: 0 !important; }
+#regforms-list tbody td { border: 0 !important; border-bottom: 1px solid var(--smm-hair) !important; }
+#regforms-list tbody td:first-child {
+  color: var(--smm-ink) !important;
+  font-size: 1rem; font-weight: 600; line-height: 1.3;
+}
+#regforms-list tbody td:nth-child(2),
+#regforms-list tbody td:nth-child(3) {
+  color: var(--smm-muted-strong) !important;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#regforms-list td.icon-user {
+  color: var(--smm-muted) !important;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#regforms-list td.icon-user::before { color: var(--smm-muted) !important; margin-right: 0.4em; }
+#regforms-list .regform-actions .i-button {
+  display: inline-block;
+  min-width: 8.5em;
+  text-align: center;
+  margin: 0 !important;
+}
+@media (max-width: 640px) {
+  /* a phone: the dates go, the name and the button stay */
+  #regforms-list th:nth-child(2), #regforms-list td:nth-child(2),
+  #regforms-list th:nth-child(3), #regforms-list td:nth-child(3) { display: none; }
+  #regforms-list .regform-actions .i-button { min-width: 0; }
+}
+
 /* Semantic UI renders each registration section as a pale-blue "info message",
    and everything inside inherits that blue. Recolour the box and the blue goes
    with it, without having to name each descendant. */
