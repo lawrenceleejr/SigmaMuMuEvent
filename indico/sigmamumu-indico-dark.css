@@ -1638,16 +1638,23 @@ div.exclusivePopup .i-button:disabled:not(.borderless) {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* counts are numbers, so they right-align and their digits line up */
+#regforms-list th:nth-child(4) { text-align: right; }
 #regforms-list td.icon-user {
+  text-align: right;
   color: var(--smm-muted) !important;
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 #regforms-list td.icon-user::before { color: var(--smm-muted) !important; margin-right: 0.4em; }
+/* The button column shrinks to its widest button and every button fills
+   it, so the two are exactly one width whatever the labels say. */
+#regforms-list td.regform-actions { width: 1%; white-space: nowrap; }
 #regforms-list .regform-actions .i-button {
-  display: inline-block;
-  min-width: 8.5em;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
   text-align: center;
   margin: 0 !important;
 }
@@ -1655,7 +1662,6 @@ div.exclusivePopup .i-button:disabled:not(.borderless) {
   /* a phone: the dates go, the name and the button stay */
   #regforms-list th:nth-child(2), #regforms-list td:nth-child(2),
   #regforms-list th:nth-child(3), #regforms-list td:nth-child(3) { display: none; }
-  #regforms-list .regform-actions .i-button { min-width: 0; }
 }
 
 /* Semantic UI renders each registration section as a pale-blue "info message",
