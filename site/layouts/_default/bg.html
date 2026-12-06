@@ -141,6 +141,11 @@
     pointer-events: none;
   }
   body.has-say #say-wrap { display: flex; }
+  /* With the bar up, the announcement sits above it rather than behind it:
+     the bar is there to write it, and the last line of what is being written
+     should not be under the box it is typed into. Presenting, the bar is gone
+     and it drops back to its place. */
+  body:not(.present) #say-wrap { bottom: calc(8vh + 4.6rem); }
   #say {
     max-width: min(86vw, 100%);
     font-weight: 800; line-height: 1.06; letter-spacing: -0.015em;
@@ -296,6 +301,7 @@
     #bar { flex-wrap: wrap; }
     #np { max-width: 60vw; right: 5vw; }
     #dockwrap { bottom: 8.6rem; }
+    body:not(.present) #say-wrap { bottom: calc(8vh + 8.6rem); }
   }
 </style>
 </head>
