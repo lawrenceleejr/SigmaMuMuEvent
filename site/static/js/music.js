@@ -67,7 +67,7 @@
     function fit() {
       var w = window.innerWidth, h = window.innerHeight;
       var ds = Math.min(1, (w - 38) / 660, (h * 0.62) / 450);
-      var ms = Math.max(0.75, Math.min(1.3, (h * 0.17) / 170));
+      var ms = Math.max(0.75, Math.min(1.3, (h * 0.17) / 162));
       dock.style.setProperty('--dock-s', ds.toFixed(3));
       dock.style.setProperty('--mini-s', ms.toFixed(3));
     }
