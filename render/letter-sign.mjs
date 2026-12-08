@@ -20,9 +20,10 @@
  * quarter inch, so the dark ground ends in a thin white rim there, and nothing
  * that matters may sit in it.
  *
- * The Feynman field lives only in the two bands and is masked out of the
- * middle, as on the board: words set over a diagram fight it, words set on
- * flat ground read.
+ * The Feynman field is never behind a word. It lives in the top band only,
+ * to the right of the name, and fades out above the rule: the small title
+ * line and the footer were set over it first and lost to its strands, the
+ * way the donation flyer's footer did. Words on flat ground read.
  */
 import { chromium } from 'playwright-core';
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
@@ -54,7 +55,7 @@ for (const f of [...new Set([...fontCss.matchAll(/url\('([^']+)'\)/g)].map(m => 
 /* The sample message: the size a real one wants. A headline at about an inch
    of cap height reads from ten feet down a corridor; the line under it is for
    someone who has already stopped. */
-const SAMPLE = { head: 'Registration', sub: 'Down the hall, second door on the left &rarr;' };
+const SAMPLE = { head: 'Registration', sub: 'Second door on the left&nbsp;&rarr;' };
 
 function page(wIn, hIn, example) {
   const W = wIn * IN, H = hIn * IN;
@@ -67,12 +68,13 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; }
 .field { position: absolute; inset: 0; opacity: 0.38;
   background: url('${fieldURI}') center / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom,
-    #000 0, #000 ${band * 0.55 * IN}px, transparent ${(band + 0.35) * IN}px,
-    transparent ${H - (foot + 0.55) * IN}px, #000 ${H - foot * 0.35 * IN}px, #000 100%);
-          mask-image: linear-gradient(to bottom,
-    #000 0, #000 ${band * 0.55 * IN}px, transparent ${(band + 0.35) * IN}px,
-    transparent ${H - (foot + 0.55) * IN}px, #000 ${H - foot * 0.35 * IN}px, #000 100%);
+  /* down: the band, gone before the rule; across: clear of the name */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 ${band * 0.5 * IN}px, transparent ${(band - 0.05) * IN}px),
+                      linear-gradient(to right, transparent ${5.7 * IN}px, #000 ${7.1 * IN}px);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to bottom, #000 0, #000 ${band * 0.5 * IN}px, transparent ${(band - 0.05) * IN}px),
+                      linear-gradient(to right, transparent ${5.7 * IN}px, #000 ${7.1 * IN}px);
+          mask-composite: intersect;
 }
 .head { position: absolute; left: ${M * IN}px; right: ${M * IN}px; top: ${M * IN}px;
   display: flex; align-items: center; gap: ${0.22 * IN}px; }
