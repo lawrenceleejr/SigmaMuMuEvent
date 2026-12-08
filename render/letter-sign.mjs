@@ -52,9 +52,10 @@ let fontCss = await readFile(resolve(fontDir, 'fonts.css'), 'utf8');
 for (const f of [...new Set([...fontCss.matchAll(/url\('([^']+)'\)/g)].map(m => m[1]))])
   fontCss = fontCss.split(`url('${f}')`).join(`url('${await dataURI(resolve(fontDir, f), 'font/woff2')}')`);
 
-/* The sample message: the size a real one wants. A headline at about an inch
-   of cap height reads from ten feet down a corridor; the line under it is for
-   someone who has already stopped. */
+/* The sample message: the size a real one wants, matching the slide template
+   (72 pt portrait, 90 pt landscape -- 0.72 and 0.9 in of cap height, read
+   from seven and nine feet). The line under it is for someone who has
+   already stopped. */
 const SAMPLE = { head: 'Registration', sub: 'Second door on the left&nbsp;&rarr;' };
 
 function page(wIn, hIn, example) {
@@ -93,7 +94,7 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
 .clear { position: absolute; left: ${M * IN}px; right: ${M * IN}px;
   top: ${(band + 0.5) * IN}px; bottom: ${(M + 0.14 + 0.55) * IN}px;
   display: flex; flex-direction: column; justify-content: center; }
-.msg-head { font-size: ${1.25 * IN}px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+.msg-head { font-size: ${(wIn < hIn ? 1.0 : 1.25) * IN}px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
 .msg-sub { font-size: ${0.42 * IN}px; font-weight: 600; line-height: 1.25; color: ${SOFT};
   margin-top: ${0.3 * IN}px; }
 </style></head><body><div class="sheet">

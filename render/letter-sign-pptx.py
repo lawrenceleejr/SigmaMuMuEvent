@@ -78,6 +78,12 @@ def style(run, size_pt, colour, bold):
     f.color.rgb = rgb(colour)
 
 
+# The headline's size, by orientation. At 90 pt a portrait sheet's 7.3 in
+# holds "Registration" with nothing to spare, so a slightly wider substitute
+# face -- or any longer word -- breaks it mid-word. 72 pt still has 0.72 in of
+# cap height, readable from about seven feet; landscape has the width for 90.
+HEAD_PT = {'portrait': 72, 'landscape': 90}
+
 for orient in ('portrait', 'landscape'):
     geo = json.loads((OUT / f'usmcc-2026-letter-{orient}.json').read_text())
     w, h = geo['page']
@@ -98,11 +104,10 @@ for orient in ('portrait', 'landscape'):
         tf.vertical_anchor = MSO_ANCHOR.MIDDLE
         tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Emu(0)
 
-        # The headline at about an inch of cap height: ten feet down a corridor.
         p = tf.paragraphs[0]
         p.alignment = PP_ALIGN.LEFT
         p.line_spacing = 1.0
-        style(p.add_run(), 90, col['ink'], True)
+        style(p.add_run(), HEAD_PT[orient], col['ink'], True)
         p.runs[0].text = head
         # The detail line, for someone who has already stopped.
         q = tf.add_paragraph()
