@@ -108,7 +108,7 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
 /* The code and the three steps side by side: what to do, and how little of it
    there is, read in one look before anyone lifts a phone. */
 .give { display: flex; align-items: center; justify-content: center; gap: ${0.42 * IN}px;
-  margin-top: ${0.42 * IN}px; text-align: left; }
+  margin-top: ${0.36 * IN}px; text-align: left; }
 .code { display: flex; flex-direction: column; align-items: center; flex: none; }
 .steps { list-style: none; display: flex; flex-direction: column; gap: ${0.26 * IN}px;
   width: ${3.95 * IN}px; }
@@ -118,7 +118,11 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
 .step { display: flex; flex-direction: column; gap: ${0.04 * IN}px; }
 .step b { font-size: ${0.25 * IN}px; font-weight: 700; line-height: 1.2; }
 .step span { font-size: ${0.19 * IN}px; font-weight: 500; color: ${MUTED}; line-height: 1.3; }
-.qr { width: ${2.5 * IN}px; height: ${2.5 * IN}px; display: block;
+/* The last word on the sheet before the date: thanks, said plainly, in the
+   headline's voice at a size that reads from where the steps do. */
+.thanks { font-size: ${0.34 * IN}px; font-weight: 700; letter-spacing: -0.005em;
+  margin-top: ${0.32 * IN}px; }
+.qr { width: ${2.3 * IN}px; height: ${2.3 * IN}px; display: block;
   border-radius: ${0.06 * IN}px; }
 /* Where the code goes, in plain text. Nobody should have to scan a QR to find
    out whose payment page it is. */
@@ -150,10 +154,10 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
         <li><span class="n">1</span><div class="step"><b>Scan the code</b></div></li>
         <li><span class="n">2</span><div class="step"><b>Enter your name and email</b>
           <span>No account or sign-in needed</span></div></li>
-        <li><span class="n">3</span><div class="step"><b>Choose an amount and pay</b>
-          <span>Add a note if you like</span></div></li>
+        <li><span class="n">3</span><div class="step"><b>Choose an amount and pay</b></div></li>
       </ol>
     </div>
+    <div class="thanks">We appreciate you!</div>
   </div>
   <div class="bot">
     <div class="rule"></div>
@@ -183,7 +187,7 @@ if (a.includes('--audit')) {
     const out = {};
     for (const [k, q] of Object.entries({ sheet: '.flyer', lockup: '.lockup', title: '.title',
       rule1: '.top .rule', ask: '.ask', body: '.body', qr: '.qr', steps: '.steps',
-      dest: '.dest', rule2: '.bot .rule', when: '.when', where: '.where' })) {
+      dest: '.dest', thanks: '.thanks', rule2: '.bot .rule', when: '.when', where: '.where' })) {
       const el = document.querySelector(q); if (!el) continue;
       const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
       out[k] = { x: r.x, y: r.y, w: r.width, h: r.height, size: parseFloat(cs.fontSize) || null };
