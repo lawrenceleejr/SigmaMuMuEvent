@@ -107,11 +107,11 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   max-width: ${5.6 * IN}px; margin: ${0.26 * IN}px auto 0; text-wrap: pretty; }
 /* The code and the three steps side by side: what to do, and how little of it
    there is, read in one look before anyone lifts a phone. */
-.give { display: flex; align-items: center; justify-content: center; gap: ${0.5 * IN}px;
+.give { display: flex; align-items: center; justify-content: center; gap: ${0.42 * IN}px;
   margin-top: ${0.42 * IN}px; text-align: left; }
 .code { display: flex; flex-direction: column; align-items: center; flex: none; }
 .steps { list-style: none; display: flex; flex-direction: column; gap: ${0.26 * IN}px;
-  width: ${3.3 * IN}px; }
+  width: ${3.95 * IN}px; }
 .steps li { display: flex; gap: ${0.16 * IN}px; align-items: baseline; }
 .n { flex: none; width: ${0.24 * IN}px; font-size: ${0.27 * IN}px; font-weight: 700;
   color: ${ACCENT}; font-variant-numeric: tabular-nums; }
@@ -120,8 +120,6 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
 .step span { font-size: ${0.19 * IN}px; font-weight: 500; color: ${MUTED}; line-height: 1.3; }
 .qr { width: ${2.5 * IN}px; height: ${2.5 * IN}px; display: block;
   border-radius: ${0.06 * IN}px; }
-.scan { font-size: ${0.22 * IN}px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: ${ACCENT}; margin-top: ${0.2 * IN}px; }
 /* Where the code goes, in plain text. Nobody should have to scan a QR to find
    out whose payment page it is. */
 .dest { font-size: ${0.185 * IN}px; font-weight: 500; letter-spacing: 0.01em;
