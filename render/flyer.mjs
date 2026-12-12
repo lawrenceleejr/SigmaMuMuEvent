@@ -27,7 +27,13 @@ const str = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : a[i + 
 
 const DPI = num('dpi', 300), IN_W = num('w', 8.5), IN_H = num('h', 11);
 const W = Math.round(IN_W * DPI), H = Math.round(IN_H * DPI), IN = DPI;
-const PAY = str('url', 'https://cardinalpay.stanford.edu/pay/merchantservices/physics-muon-dec13');
+/* The guest checkout, not the payment page itself. The payment page opens on
+   a sign-in choice that stopped people at the event: they scanned, met a
+   login screen, and put the phone away. This goes straight to the short
+   guest form -- name, email, a robot check -- which then carries on to the
+   payment. The flyer says so in three steps beside the code, so nobody
+   starts something they think will be long. */
+const PAY = str('url', 'https://cardinalpay.stanford.edu/guest?redirect=%2Fpay%2Fmerchantservices%2Fphysics-muon-dec13');
 const OUT = resolve(ROOT, str('out', `out/sigmamumu-support-flyer-${IN_W}x${IN_H}in.png`));
 
 const PAPER = '#f5f0e1', INK = '#201e1d', MUTED = '#605d5d', ACCENT = '#ec3013';
@@ -99,7 +105,20 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
   line-height: 1.1; }
 .body { font-size: ${0.235 * IN}px; font-weight: 500; line-height: 1.45;
   max-width: ${5.6 * IN}px; margin: ${0.26 * IN}px auto 0; text-wrap: pretty; }
-.qr { width: ${2.8 * IN}px; height: ${2.8 * IN}px; display: block; margin: ${0.34 * IN}px auto 0;
+/* The code and the three steps side by side: what to do, and how little of it
+   there is, read in one look before anyone lifts a phone. */
+.give { display: flex; align-items: center; justify-content: center; gap: ${0.5 * IN}px;
+  margin-top: ${0.42 * IN}px; text-align: left; }
+.code { display: flex; flex-direction: column; align-items: center; flex: none; }
+.steps { list-style: none; display: flex; flex-direction: column; gap: ${0.26 * IN}px;
+  width: ${3.3 * IN}px; }
+.steps li { display: flex; gap: ${0.16 * IN}px; align-items: baseline; }
+.n { flex: none; width: ${0.24 * IN}px; font-size: ${0.27 * IN}px; font-weight: 700;
+  color: ${ACCENT}; font-variant-numeric: tabular-nums; }
+.step { display: flex; flex-direction: column; gap: ${0.04 * IN}px; }
+.step b { font-size: ${0.25 * IN}px; font-weight: 700; line-height: 1.2; }
+.step span { font-size: ${0.19 * IN}px; font-weight: 500; color: ${MUTED}; line-height: 1.3; }
+.qr { width: ${2.5 * IN}px; height: ${2.5 * IN}px; display: block;
   border-radius: ${0.06 * IN}px; }
 .scan { font-size: ${0.22 * IN}px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; color: ${ACCENT}; margin-top: ${0.2 * IN}px; }
@@ -124,9 +143,19 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
     <div class="ask">Support the evening</div>
     <div class="body">The evening is free to attend. Your support helps make it
       possible, and can help bring students to the meeting.</div>
-    <img class="qr" src="${qrURI}" alt="">
-    <div class="scan">Scan to contribute</div>
-    <div class="dest">cardinalpay.stanford.edu</div>
+    <div class="give">
+      <div class="code">
+        <img class="qr" src="${qrURI}" alt="">
+        <div class="dest">cardinalpay.stanford.edu</div>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><div class="step"><b>Scan the code</b></div></li>
+        <li><span class="n">2</span><div class="step"><b>Enter your name and email</b>
+          <span>No account or sign-in needed</span></div></li>
+        <li><span class="n">3</span><div class="step"><b>Choose an amount and pay</b>
+          <span>Add a note if you like</span></div></li>
+      </ol>
+    </div>
   </div>
   <div class="bot">
     <div class="rule"></div>
@@ -155,7 +184,7 @@ if (a.includes('--audit')) {
   const rows = await page.evaluate(() => {
     const out = {};
     for (const [k, q] of Object.entries({ sheet: '.flyer', lockup: '.lockup', title: '.title',
-      rule1: '.top .rule', ask: '.ask', body: '.body', qr: '.qr', scan: '.scan',
+      rule1: '.top .rule', ask: '.ask', body: '.body', qr: '.qr', steps: '.steps',
       dest: '.dest', rule2: '.bot .rule', when: '.when', where: '.where' })) {
       const el = document.querySelector(q); if (!el) continue;
       const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
