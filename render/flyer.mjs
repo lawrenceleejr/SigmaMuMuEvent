@@ -154,7 +154,8 @@ html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${PAPE
         <li><span class="n">1</span><div class="step"><b>Scan the code</b></div></li>
         <li><span class="n">2</span><div class="step"><b>Enter your name and email</b>
           <span>No account or sign-in needed</span></div></li>
-        <li><span class="n">3</span><div class="step"><b>Choose an amount and pay</b></div></li>
+        <li><span class="n">3</span><div class="step"><b>Choose an amount and pay</b>
+          <span>Every donation helps</span></div></li>
       </ol>
     </div>
     <div class="thanks">We appreciate you!</div>
