@@ -836,9 +836,10 @@
   function music() { return window.SMMMusic || null; }
 
   /* ---- the image -------------------------------------------------------- */
-  /* Space while presenting, or the Image button in the bar anywhere, puts the
-     page's image up over everything; Space again, a tap, or Esc takes it
-     down. Only where the page names an image -- otherwise none of this is on
+  /* Space while presenting, or a click or tap on the USMCC mark in the corner
+     at any time -- the secret backup, so a joke is not spoiled by a button --
+     puts the page's image up over everything; Space, the mark again, a tap,
+     or Esc takes it down. Only where the page names an image -- otherwise none of this is on
      the page and Space does what it did before. */
   var slide = document.getElementById('slide');
   function slideOn() { return body.classList.contains('slide-on'); }
@@ -858,8 +859,8 @@
     // Off the bar, a click on the image takes it down. (While presenting the
     // tap handler below sees the click first and does the same.)
     slide.addEventListener('click', function () { toggleSlide(false); });
-    var sbtn = document.getElementById('slide-btn');
-    if (sbtn) sbtn.addEventListener('click', function (e) { e.stopPropagation(); toggleSlide(); });
+    var mark = document.getElementById('mark');
+    if (mark) mark.addEventListener('click', function (e) { e.stopPropagation(); toggleSlide(); });
   }
 
   /* ---- presenting ------------------------------------------------------- */
@@ -904,6 +905,10 @@
     if (Date.now() - enteredAt < 350) return;
     ev.preventDefault();
     ev.stopPropagation();
+    // The mark is the secret switch: while presenting it toggles the image
+    // rather than ending the show.
+    var mk = document.getElementById('mark');
+    if (slide && mk && (ev.target === mk || mk.contains(ev.target))) { toggleSlide(); return; }
     // With the image up, a tap takes the image down first; the next one leaves.
     if (slideOn()) { toggleSlide(false); return; }
     leave();

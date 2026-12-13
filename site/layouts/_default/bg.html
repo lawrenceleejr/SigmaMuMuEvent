@@ -176,6 +176,10 @@
     transform: scale(0.97); transition: transform 0.35s ease;
   }
   body.slide-on #slide img { transform: none; }
+  /* The secret switch: with an image set, the USMCC mark in the corner
+     takes clicks and taps and toggles it -- a backup to Space that nobody
+     watching would guess. No pointer cursor, so it does not give itself away. */
+  body.has-slide #mark { pointer-events: auto; }
 
   /* Controls. They are chrome, so they sit quietly at the bottom and are gone
      while presenting — not faded, gone, since a phone has no Fullscreen API
@@ -330,7 +334,7 @@
   }
 </style>
 </head>
-<body{{ if .Params.lockup }} class="has-lockup"{{ end }}>
+<body class="{{ if .Params.lockup }}has-lockup{{ end }}{{ if .Params.slide }} has-slide{{ end }}">
 
 <canvas id="live" aria-hidden="true"></canvas>
 <div id="veil" aria-hidden="true"></div>
@@ -364,7 +368,6 @@
   <input id="say-input" type="text" autocomplete="off" spellcheck="false"
          placeholder="Announcement — e.g. Back at 10:45, Parallel B moved to Redwood">
   <button id="fs" type="button">Full screen</button>
-  {{ with .Params.slide }}<button id="slide-btn" class="m-btn" type="button">Image</button>{{ end }}
   <div id="player" hidden>
     <button id="m-play" class="m-btn" type="button">Play</button>
     <button id="m-next" class="m-btn" type="button">Skip</button>
