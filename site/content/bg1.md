@@ -12,6 +12,11 @@ params:
   tagline: "Cocktail hour × Research fair"
   where: "Sunday 13 December 2026 · 4:30–6:30 p.m."
   url: "hepalumni.muoncollider.us"
+  # The image Space shows over the screen while presenting (and the Image
+  # button in the bar toggles anywhere). Overwrite the file to change it --
+  # any aspect ratio; it is fitted inside 80% of the frame. Delete the line
+  # and the feature, the button and the key binding all disappear.
+  slide: "img/bg1-slide.png"
   # Music: the playlist and token are set once, in hugo.toml. Either can be
   # overridden here with music_playlist / music_token.
   # The nine hand-drawn lines of the VBF diagram, arising out of the field.

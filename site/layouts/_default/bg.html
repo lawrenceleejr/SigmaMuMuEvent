@@ -152,6 +152,32 @@
     text-align: center; text-wrap: balance;
   }
 
+  /* The image Space brings up while presenting. Fitted inside 80% of the
+     frame whatever its shape -- the page reads its aspect ratio once it has
+     loaded and sizes it to the tighter of the two limits, so a small file is
+     scaled up as well as a large one down. It sits forward of everything on
+     a stacked shadow (a tight contact edge, a lift, a wide soft pool) over a
+     frosted veil of the page, so the field and the type recede behind it. */
+  #slide {
+    position: fixed; inset: 0; z-index: 6;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba({{ $paper }}, 0.5);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    opacity: 0; visibility: hidden; cursor: pointer;
+    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  }
+  body.slide-on #slide { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
+  #slide img {
+    display: block; height: auto;
+    width: min(80vw, calc(80vh * var(--ar, 1.6)));
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22),
+                0 14px 32px -6px rgba(0, 0, 0, 0.32),
+                0 48px 110px -18px rgba(0, 0, 0, 0.5);
+    transform: scale(0.97); transition: transform 0.35s ease;
+  }
+  body.slide-on #slide img { transform: none; }
+
   /* Controls. They are chrome, so they sit quietly at the bottom and are gone
      while presenting — not faded, gone, since a phone has no Fullscreen API
      to hide them for us and a half-transparent bar is still a bar. */
@@ -328,10 +354,18 @@
 
 <div id="say-wrap"><div id="say"></div></div>
 
+{{ with .Params.slide }}
+{{/* A version stamp from the file's own bytes, so overwriting it shows the new
+     image at once instead of a copy a browser cached for the last ten minutes. */}}
+{{ $v := "" }}{{ with fileExists (printf "static/%s" .) }}{{ $v = printf "?v=%s" (substr (md5 (readFile (printf "static/%s" $.Params.slide))) 0 10) }}{{ end }}
+<div id="slide" aria-hidden="true"><img src="{{ printf "%s%s" (. | relURL) $v }}" alt=""></div>
+{{ end }}
+
 <div id="bar">
   <input id="say-input" type="text" autocomplete="off" spellcheck="false"
          placeholder="Announcement — e.g. Back at 10:45, Parallel B moved to Redwood">
   <button id="fs" type="button">Full screen</button>
+  {{ with .Params.slide }}<button id="slide-btn" class="m-btn" type="button">Image</button>{{ end }}
   <div id="player" hidden>
     <button id="m-play" class="m-btn" type="button">Play</button>
     <button id="m-next" class="m-btn" type="button">Skip</button>

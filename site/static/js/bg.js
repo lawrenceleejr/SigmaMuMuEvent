@@ -835,6 +835,33 @@
      of use, so music.js can load in any order relative to this file. */
   function music() { return window.SMMMusic || null; }
 
+  /* ---- the image -------------------------------------------------------- */
+  /* Space while presenting, or the Image button in the bar anywhere, puts the
+     page's image up over everything; Space again, a tap, or Esc takes it
+     down. Only where the page names an image -- otherwise none of this is on
+     the page and Space does what it did before. */
+  var slide = document.getElementById('slide');
+  function slideOn() { return body.classList.contains('slide-on'); }
+  function toggleSlide(force) {
+    if (!slide) return;
+    var on = body.classList.toggle('slide-on', force);
+    slide.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+  if (slide) {
+    var img = slide.querySelector('img');
+    // its own shape, for the 80% fit in the stylesheet
+    var shape = function () {
+      if (img.naturalWidth && img.naturalHeight)
+        slide.style.setProperty('--ar', (img.naturalWidth / img.naturalHeight).toFixed(4));
+    };
+    if (img.complete) shape(); else img.addEventListener('load', shape);
+    // Off the bar, a click on the image takes it down. (While presenting the
+    // tap handler below sees the click first and does the same.)
+    slide.addEventListener('click', function () { toggleSlide(false); });
+    var sbtn = document.getElementById('slide-btn');
+    if (sbtn) sbtn.addEventListener('click', function (e) { e.stopPropagation(); toggleSlide(); });
+  }
+
   /* ---- presenting ------------------------------------------------------- */
   /* iPhone Safari has no Fullscreen API — not on the document element, not
      prefixed — so a presenting mode that waits for requestFullscreen simply
@@ -864,6 +891,7 @@
 
   function leave() {
     presenting = false;
+    toggleSlide(false);
     body.classList.remove('present');
     document.removeEventListener('click', leaveOnTap, true);
     if (isFull()) {
@@ -876,6 +904,8 @@
     if (Date.now() - enteredAt < 350) return;
     ev.preventDefault();
     ev.stopPropagation();
+    // With the image up, a tap takes the image down first; the next one leaves.
+    if (slideOn()) { toggleSlide(false); return; }
     leave();
   }
 
@@ -883,7 +913,15 @@
 
   document.addEventListener('keydown', function (e) {
     if (!presenting) return;
-    if (e.key === 'Escape' || e.key === 'Esc') { leave(); return; }
+    if (slide && (e.key === ' ' || e.code === 'Space')) {
+      e.preventDefault();
+      if (!e.repeat) toggleSlide();
+      return;
+    }
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      if (slideOn()) { toggleSlide(false); return; }   // Esc takes the image down first
+      leave(); return;
+    }
     // Space and the right arrow reach the music while the bar is gone.
     if (music() && music().key(e)) e.preventDefault();
   });
