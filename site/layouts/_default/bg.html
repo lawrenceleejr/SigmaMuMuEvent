@@ -156,13 +156,12 @@
      frame whatever its shape -- the page reads its aspect ratio once it has
      loaded and sizes it to the tighter of the two limits, so a small file is
      scaled up as well as a large one down. It sits forward of everything on
-     a stacked shadow (a tight contact edge, a lift, a wide soft pool) over a
-     frosted veil of the page, so the field and the type recede behind it. */
+     a stacked shadow (a tight contact edge, a lift, a wide soft pool), and
+     the page behind it is left exactly as it is -- no blur, no veil -- so a
+     photo of the screen still shows the event's name around the image. */
   #slide {
     position: fixed; inset: 0; z-index: 6;
     display: flex; align-items: center; justify-content: center;
-    background: rgba({{ $paper }}, 0.5);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     opacity: 0; visibility: hidden; cursor: pointer;
     transition: opacity 0.35s ease, visibility 0s linear 0.35s;
   }
