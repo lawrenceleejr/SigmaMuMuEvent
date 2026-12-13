@@ -409,14 +409,17 @@
   token: {{ $tok }},
   name: {{ site.Title }}
 };</script>
-<script src="{{ "js/music.js" | relURL }}"></script>
+<script src="{{ "js/music.js" | relURL }}?v={{ substr (md5 (readFile "static/js/music.js")) 0 10 }}"></script>
   {{ with $tok }}<script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js" async></script>{{ end }}
 {{ end }}
+{{/* Every script's address carries a stamp from its own bytes, so a fresh
+     deploy reaches a presenter laptop at once rather than after the browser's
+     ten-minute cache: a screen in a room is exactly where a stale copy hurts. */}}
 {{ if eq .Params.diagram false }}
 <script>window.SMM_BG_DIAGRAM = false;</script>
 {{ end }}
-<script src="{{ "js/network.js" | relURL }}"></script>
-<script src="{{ "js/vbf.js" | relURL }}"></script>
-<script src="{{ "js/bg.js" | relURL }}" defer></script>
+<script src="{{ "js/network.js" | relURL }}?v={{ substr (md5 (readFile "static/js/network.js")) 0 10 }}"></script>
+<script src="{{ "js/vbf.js" | relURL }}?v={{ substr (md5 (readFile "static/js/vbf.js")) 0 10 }}"></script>
+<script src="{{ "js/bg.js" | relURL }}?v={{ substr (md5 (readFile "static/js/bg.js")) 0 10 }}" defer></script>
 </body>
 </html>
