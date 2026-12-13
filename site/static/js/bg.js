@@ -53,7 +53,12 @@
                                  // short tail wants more of it spent fading,
                                  // or lines snap off rather than leave.
   var BUCKETS = 12;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Held still only when the address asks for it (?still). This used to follow
+     the operating system's reduce-motion setting, and a presenter laptop with
+     that switched on showed the room a frozen field while the person at the
+     keyboard wanted it moving. The setting is about the person at the laptop;
+     this screen is for the room, so the room's screen decides. */
+  var reduce = /[?&]still\b/.test(location.search);
   var wantDiagram = window.SMM_BG_DIAGRAM !== false;
 
   var W = 0, H = 0, DPR = 1, U = 0, MESH_S = 1, CORE_S = 1;
