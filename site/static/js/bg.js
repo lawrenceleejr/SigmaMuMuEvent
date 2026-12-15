@@ -815,8 +815,12 @@
     // Fit to the band rather than to a formula: a short announcement fills it,
     // a long one steps down until it does, and either way it is as large as it
     // can be from the back of the room.
-    var budget = window.innerHeight * 0.24;
-    var lo = window.innerHeight * 0.024, hi = window.innerHeight * 0.13;
+    // With the photo slideshow up the announcement shares the screen, so it
+    // takes a band half as tall and stops at half the size: the photo keeps
+    // the room, and the words still read from the back.
+    var shared = body.classList.contains('album-on');
+    var budget = window.innerHeight * (shared ? 0.12 : 0.24);
+    var lo = window.innerHeight * 0.024, hi = window.innerHeight * (shared ? 0.065 : 0.13);
     for (var i = 0; i < 16; i++) {
       var mid = (lo + hi) / 2;
       say.style.fontSize = mid + 'px';

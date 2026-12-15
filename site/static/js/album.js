@@ -102,7 +102,7 @@
     btn.setAttribute('aria-pressed', 'true');
     btn.textContent = 'Photos: on';
     if (!order.length) shuffle();
-    layout();
+    resize();
     show();
   }
   function stop() {
@@ -112,6 +112,13 @@
     btn.setAttribute('aria-pressed', 'false');
     btn.textContent = 'Photos';
     for (var k = 0; k < imgs.length; k++) imgs[k].classList.remove('on');
+    resize();
+  }
+  // bg.js sets an announcement smaller while photos are up; tell it to refit,
+  // and lay the box out again once it has.
+  function resize() {
+    document.dispatchEvent(new Event('smm:reserve'));
+    layout();
   }
   btn.addEventListener('click', function (e) { e.stopPropagation(); (on ? stop : start)(); });
   document.addEventListener('keydown', function (e) {
