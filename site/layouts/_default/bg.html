@@ -183,7 +183,12 @@
   #album {
     position: fixed; z-index: 3; pointer-events: none;
     top: var(--album-top, 44vh); bottom: var(--album-bottom, 6vh);
-    left: var(--say-l, 7vw); right: var(--say-r, 7vw);
+    /* From the title's own left edge, so the ask lines up under the meeting's
+       name; on the right it gives way to the music card (music.js's --say-r)
+       and no more. The announcement mirrors that reservation to stay centred;
+       the slideshow has no centre to keep, and mirroring it only shrank the
+       photo. */
+    left: 4.4vw; right: var(--say-r, 4.4vw);
     opacity: 0; visibility: hidden;
     transition: opacity 0.5s ease, visibility 0s linear 0.5s;
   }
@@ -194,7 +199,7 @@
      whatever the theme, because a light-on-dark code is one some phones will
      not read. */
   #album { display: flex; align-items: center; gap: 3vw; }
-  .album-ask { flex: 0 0 15vw; display: flex; flex-direction: column; gap: 0.8vh; }
+  .album-ask { flex: 0 0 13vw; display: flex; flex-direction: column; gap: 0.8vh; }
   .album-ask b { font-size: 2.7vh; font-weight: 700; line-height: 1.15; }
   .album-ask span { font-size: 2vh; font-weight: 600; color: var(--muted); }
   .album-stage { position: relative; flex: 1 1 auto; align-self: stretch; min-width: 0; }
