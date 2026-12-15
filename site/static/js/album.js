@@ -83,20 +83,22 @@
     var obstacles = [];
     var cardUp = card && body.classList.contains('dock-loaded') &&
       (present || body.classList.contains('dock-open'));
-    var qrSize = qr ? Math.min(vh * 0.19, vw * 0.15) : 0;
+    // the code and its label together, as laid out (position does not change it)
+    var qrH = qr ? qr.getBoundingClientRect().height : 0;
+    var qrW = qr ? qr.getBoundingClientRect().width : 0;
     var qrRight = vw * 0.044, qrBottom = floor, qrOn = !!qr;
     if (cardUp) {
       var c = card.getBoundingClientRect();
       obstacles.push(c);
       qrRight = vw - c.right;
-      qrBottom = vh - c.top + vh * 0.018;
+      qrBottom = vh - c.top + vh * 0.04;      // clear air above the card
     }
     if (qr) {
-      if (vh - qrBottom - qrSize < top) qrOn = false;
+      if (vh - qrBottom - qrH < top) qrOn = false;
       root.style.setProperty('--qr-right', Math.round(qrRight) + 'px');
       root.style.setProperty('--qr-bottom', Math.round(qrBottom) + 'px');
       body.classList.toggle('qr-off', !qrOn);
-      if (qrOn) obstacles.push({ left: vw - qrRight - qrSize, top: vh - qrBottom - qrSize, bottom: vh - qrBottom });
+      if (qrOn) obstacles.push({ left: vw - qrRight - qrW, top: vh - qrBottom - qrH, bottom: vh - qrBottom });
     }
 
     // The stage, centred: half its width is the nearer of the two sides' room.
