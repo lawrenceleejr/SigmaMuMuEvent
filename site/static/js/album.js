@@ -12,10 +12,9 @@
  * and it gives way vertically to an announcement when one is up -- stepping
  * aside altogether if what is left would make a photo a postage stamp.
  *
- * On the left, under the title, an invitation to add a photo; in the
- * bottom-right corner, stacked on the music card, a QR code to the album
- * (site/static/img/album-qr.svg, made by album.py). The photo is centred on
- * the screen between them.
+ * On the left, under the title, a QR code to the album (site/static/img/
+ * album-qr.svg, made by album.py) above an invitation to add a photo. The
+ * photo is centred on the screen.
  *
  * Each photo is fitted inside the box at its own aspect ratio, with the same
  * stacked shadow as bg1's image, held for seven seconds and crossfaded into
@@ -52,9 +51,9 @@
 
   /* The box: from under the title block to above the bar (or the bottom
      margin while presenting), or above an announcement when one is up.
-     Then the code, stacked on the music card when the card is up, and the
-     photo's stage, centred on the screen and as wide as it can be without
-     reaching the ask on the left or the code and card on the right. */
+     Then the photo's stage, centred on the screen and as wide as it can be
+     without reaching the code and ask on the left or the music card on the
+     right. */
   var qr = document.getElementById('album-qr');
   var card = document.getElementById('dockwrap');
   function layout() {
@@ -76,29 +75,20 @@
     root.style.setProperty('--album-top', Math.round(top) + 'px');
     root.style.setProperty('--album-bottom', Math.round(bottom) + 'px');
 
-    // The code: on the card's top, its right edge on the card's, when the card
-    // is up; in the corner on its own when not. Where the card is the whole
-    // Apple player, open for setting up, there is no room above it, and the
-    // code waits until it is closed.
+    // The music card, when it is up, is the one thing the photo must clear on
+    // the right. (Where it is the whole Apple player, open for setting up, it
+    // reaches past the middle and the photo takes the room beside it.)
     var obstacles = [];
     var cardUp = card && body.classList.contains('dock-loaded') &&
       (present || body.classList.contains('dock-open'));
-    // the code and its label together, as laid out (position does not change it)
-    var qrH = qr ? qr.getBoundingClientRect().height : 0;
-    var qrW = qr ? qr.getBoundingClientRect().width : 0;
-    var qrRight = vw * 0.044, qrBottom = floor, qrOn = !!qr;
-    if (cardUp) {
-      var c = card.getBoundingClientRect();
-      obstacles.push(c);
-      qrRight = vw - c.right;
-      qrBottom = vh - c.top + vh * 0.04;      // clear air above the card
-    }
+    if (cardUp) obstacles.push(card.getBoundingClientRect());
+
+    // The code and the ask share the left column; where the box is too short
+    // for both, the code steps aside and the ask stays.
     if (qr) {
-      if (vh - qrBottom - qrH < top) qrOn = false;
-      root.style.setProperty('--qr-right', Math.round(qrRight) + 'px');
-      root.style.setProperty('--qr-bottom', Math.round(qrBottom) + 'px');
-      body.classList.toggle('qr-off', !qrOn);
-      if (qrOn) obstacles.push({ left: vw - qrRight - qrW, top: vh - qrBottom - qrH, bottom: vh - qrBottom });
+      body.classList.remove('qr-off');
+      var askBox = box.querySelector('.album-ask');
+      if (askBox && askBox.getBoundingClientRect().height > vh - bottom - top) body.classList.add('qr-off');
     }
 
     // The stage, centred: half its width is the nearer of the two sides' room.
