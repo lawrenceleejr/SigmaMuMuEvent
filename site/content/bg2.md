@@ -11,6 +11,11 @@ params:
   heading: "US Muon Collider<br>Collaboration Meeting"
   where: "Stanford, Dec. 13–16, 2026"
   url: "indico.muoncollider.us/e/usmcc2026"
+  # The slideshow: the Photos button in the bar (and P while presenting)
+  # crossfades through this shared Google Photos album in the open space under
+  # the title. render/album.py reads it into site/data/album.json at every
+  # build. Delete the line and the button disappears.
+  album_url: "https://photos.google.com/share/AF1QipNsCvfX0Q-PAPwZZNIfpz97GNaJyPdNfwZYgFHXxZUj1EOzfeSzYZPn5aCfZl43JQ?key=UjhnSlJYSWsxTXcwNzVfWjRIUVloZnFQUHZEbTVR"
   # Music: the playlist and token are set once, in hugo.toml. Either can be
   # overridden here with music_playlist / music_token.
   # The room this is for: lights down, projector on.

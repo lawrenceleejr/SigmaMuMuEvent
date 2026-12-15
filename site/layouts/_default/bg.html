@@ -176,6 +176,28 @@
     transform: scale(0.97); transition: transform 0.35s ease;
   }
   body.slide-on #slide img { transform: none; }
+  /* The photo slideshow (/bg2): the open space under the title, between the
+     reservations the music card and an announcement make. album.js sets the
+     top and bottom; each photo is fitted inside at its own shape and
+     crossfaded, on the same stacked shadow as the image above. */
+  #album {
+    position: fixed; z-index: 3; pointer-events: none;
+    top: var(--album-top, 44vh); bottom: var(--album-bottom, 6vh);
+    left: var(--say-l, 7vw); right: var(--say-r, 7vw);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  }
+  body.album-on #album { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
+  #album img {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: block; opacity: 0; transition: opacity 1.2s ease;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3),
+                0 14px 32px -6px rgba(0, 0, 0, 0.4),
+                0 48px 110px -18px rgba(0, 0, 0, 0.55);
+  }
+  #album img.on { opacity: 1; }
+
   /* The secret switch: with an image set, the USMCC mark in the corner
      takes clicks and taps and toggles it -- a backup to Space that nobody
      watching would guess. No pointer cursor, so it does not give itself away. */
@@ -357,6 +379,10 @@
 
 <div id="say-wrap"><div id="say"></div></div>
 
+{{ if and .Params.album_url site.Data.album }}
+<div id="album" aria-hidden="true"><img alt=""><img alt=""></div>
+{{ end }}
+
 {{ with .Params.slide }}
 {{/* A version stamp from the file's own bytes, so overwriting it shows the new
      image at once instead of a copy a browser cached for the last ten minutes. */}}
@@ -368,6 +394,7 @@
   <input id="say-input" type="text" autocomplete="off" spellcheck="false"
          placeholder="Announcement — e.g. Back at 10:45, Parallel B moved to Redwood">
   <button id="fs" type="button">Full screen</button>
+  {{ if and .Params.album_url site.Data.album }}<button id="album-btn" class="m-btn" type="button" aria-pressed="false">Photos</button>{{ end }}
   <div id="player" hidden>
     <button id="m-play" class="m-btn" type="button">Play</button>
     <button id="m-next" class="m-btn" type="button">Skip</button>
@@ -420,6 +447,10 @@
 {{ end }}
 <script src="{{ "js/network.js" | relURL }}?v={{ substr (md5 (readFile "static/js/network.js")) 0 10 }}"></script>
 <script src="{{ "js/vbf.js" | relURL }}?v={{ substr (md5 (readFile "static/js/vbf.js")) 0 10 }}"></script>
+{{ if and .Params.album_url site.Data.album }}
+<script>window.SMM_ALBUM = {{ site.Data.album.photos }};</script>
+<script src="{{ "js/album.js" | relURL }}?v={{ substr (md5 (readFile "static/js/album.js")) 0 10 }}" defer></script>
+{{ end }}
 <script src="{{ "js/bg.js" | relURL }}?v={{ substr (md5 (readFile "static/js/bg.js")) 0 10 }}" defer></script>
 </body>
 </html>
