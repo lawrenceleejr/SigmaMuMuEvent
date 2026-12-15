@@ -101,13 +101,22 @@
 
     // The stage, centred: half its width is the nearer of the two sides' room.
     var ask = box.querySelector('.album-ask');
-    var half = vw / 2 - ((ask ? ask.getBoundingClientRect().right : vw * 0.044) + gap);
+    var leftEdge = (ask ? ask.getBoundingClientRect().right : vw * 0.044) + gap;
+    var rightEdge = vw - vw * 0.044;
     obstacles.forEach(function (o) {
-      if (o.top < vh - bottom && o.bottom > top) half = Math.min(half, o.left - gap - vw / 2);
+      if (o.top < vh - bottom && o.bottom > top) rightEdge = Math.min(rightEdge, o.left - gap);
     });
-    half = Math.max(vw * 0.08, half);
-    root.style.setProperty('--stage-l', Math.round(vw / 2 - half) + 'px');
-    root.style.setProperty('--stage-w', Math.round(2 * half) + 'px');
+    var half = Math.min(vw / 2 - leftEdge, rightEdge - vw / 2);
+    var stageL, stageW;
+    if (half >= vw * 0.12) {
+      stageL = vw / 2 - half; stageW = 2 * half;
+    } else {
+      // Only when the whole Apple player is open for setting up does anything
+      // reach past the middle; then the photo takes the room that is left.
+      stageL = leftEdge; stageW = Math.max(vw * 0.08, rightEdge - leftEdge);
+    }
+    root.style.setProperty('--stage-l', Math.round(stageL) + 'px');
+    root.style.setProperty('--stage-w', Math.round(stageW) + 'px');
     for (var k = 0; k < imgs.length; k++) if (imgs[k]._p) fit(imgs[k], imgs[k]._p);
   }
   function fit(img, p) {
