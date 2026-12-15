@@ -11,11 +11,11 @@ markup, and those addresses serve the image at any size asked for
 list; the page asks Google for each photo at the size of the screen.
 
 The album's share link is read from site/content/bg2.md (album_url), so
-there is one place to change it. Only the standard library, so the deploy
-workflow can run it before every build -- including the scheduled ones
-during the meeting, which is how photos added to the album reach the
-screen. If Google is unreachable or the page has changed shape, the file
-is left as it was and the build goes on with the last good list.
+there is one place to change it. The list is committed; run this again and
+push to bring in photos added to the album since. Only the standard
+library, so it could also run in the deploy workflow before each build. If
+Google is unreachable or the page has changed shape, the file is left as it
+was.
 """
 import json
 import re

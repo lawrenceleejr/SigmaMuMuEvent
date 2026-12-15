@@ -9,7 +9,8 @@
  * screen should still say which meeting it is. The box keeps clear of the
  * music card and an announcement the same way the announcement keeps clear
  * of the card, by reading the --say-l / --say-r reservations music.js sets,
- * and it gives way vertically to an announcement when one is up.
+ * and it gives way vertically to an announcement when one is up -- stepping
+ * aside altogether if what is left would make a photo a postage stamp.
  *
  * Each photo is fitted inside the box at its own aspect ratio, with the same
  * stacked shadow as bg1's image, held for seven seconds and crossfaded into
@@ -58,6 +59,10 @@
       var say = document.getElementById('say');
       if (say) bottom = Math.max(bottom, vh - say.getBoundingClientRect().top + vh * 0.03);
     }
+    // An announcement can leave too little room for a photo to be anything but
+    // a stamp; below a quarter of the screen the photos step aside until it is
+    // cleared, and the announcement has the space.
+    body.classList.toggle('album-squeezed', vh - bottom - top < vh * 0.25);
     root.style.setProperty('--album-top', Math.round(top) + 'px');
     root.style.setProperty('--album-bottom', Math.round(bottom) + 'px');
     for (var k = 0; k < imgs.length; k++) if (imgs[k]._p) fit(imgs[k], imgs[k]._p);

@@ -197,6 +197,7 @@
                 0 48px 110px -18px rgba(0, 0, 0, 0.55);
   }
   #album img.on { opacity: 1; }
+  body.album-on.album-squeezed #album { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
 
   /* The secret switch: with an image set, the USMCC mark in the corner
      takes clicks and taps and toggles it -- a backup to Space that nobody
