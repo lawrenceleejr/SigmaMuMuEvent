@@ -12,8 +12,10 @@
  * and it gives way vertically to an announcement when one is up -- stepping
  * aside altogether if what is left would make a photo a postage stamp.
  *
- * Beside the photo, on the left, an invitation to add one; on the right, a
- * QR code to the album (site/static/img/album-qr.svg, made by album.py).
+ * On the left, under the title, an invitation to add a photo; in the
+ * bottom-right corner, stacked on the music card, a QR code to the album
+ * (site/static/img/album-qr.svg, made by album.py). The photo is centred on
+ * the screen between them.
  *
  * Each photo is fitted inside the box at its own aspect ratio, with the same
  * stacked shadow as bg1's image, held for seven seconds and crossfaded into
@@ -49,16 +51,20 @@
   function peek() { return list[order[pos < order.length ? pos : 0]]; }
 
   /* The box: from under the title block to above the bar (or the bottom
-     margin while presenting), or above an announcement when one is up. */
+     margin while presenting), or above an announcement when one is up.
+     Then the code, stacked on the music card when the card is up, and the
+     photo's stage, centred on the screen and as wide as it can be without
+     reaching the ask on the left or the code and card on the right. */
+  var qr = document.getElementById('album-qr');
+  var card = document.getElementById('dockwrap');
   function layout() {
-    var vh = window.innerHeight;
+    var vh = window.innerHeight, vw = window.innerWidth, gap = vw * 0.025;
+    var present = body.classList.contains('present');
     var foot = document.querySelector('#type .foot');
     var top = (foot ? foot.getBoundingClientRect().bottom : vh * 0.38) + vh * 0.045;
-    var bottom = vh * 0.052;
-    if (!body.classList.contains('present')) {
-      var bar = document.getElementById('bar');
-      if (bar) bottom += bar.offsetHeight;
-    }
+    var bar = document.getElementById('bar');
+    var floor = present ? vh * 0.052 : (bar ? bar.offsetHeight : 0) + vh * 0.025;
+    var bottom = present ? vh * 0.052 : floor + vh * 0.027;
     if (body.classList.contains('has-say')) {
       var say = document.getElementById('say');
       if (say) bottom = Math.max(bottom, vh - say.getBoundingClientRect().top + vh * 0.03);
@@ -69,6 +75,39 @@
     body.classList.toggle('album-squeezed', vh - bottom - top < vh * 0.25);
     root.style.setProperty('--album-top', Math.round(top) + 'px');
     root.style.setProperty('--album-bottom', Math.round(bottom) + 'px');
+
+    // The code: on the card's top, its right edge on the card's, when the card
+    // is up; in the corner on its own when not. Where the card is the whole
+    // Apple player, open for setting up, there is no room above it, and the
+    // code waits until it is closed.
+    var obstacles = [];
+    var cardUp = card && body.classList.contains('dock-loaded') &&
+      (present || body.classList.contains('dock-open'));
+    var qrSize = qr ? Math.min(vh * 0.19, vw * 0.15) : 0;
+    var qrRight = vw * 0.044, qrBottom = floor, qrOn = !!qr;
+    if (cardUp) {
+      var c = card.getBoundingClientRect();
+      obstacles.push(c);
+      qrRight = vw - c.right;
+      qrBottom = vh - c.top + vh * 0.018;
+    }
+    if (qr) {
+      if (vh - qrBottom - qrSize < top) qrOn = false;
+      root.style.setProperty('--qr-right', Math.round(qrRight) + 'px');
+      root.style.setProperty('--qr-bottom', Math.round(qrBottom) + 'px');
+      body.classList.toggle('qr-off', !qrOn);
+      if (qrOn) obstacles.push({ left: vw - qrRight - qrSize, top: vh - qrBottom - qrSize, bottom: vh - qrBottom });
+    }
+
+    // The stage, centred: half its width is the nearer of the two sides' room.
+    var ask = box.querySelector('.album-ask');
+    var half = vw / 2 - ((ask ? ask.getBoundingClientRect().right : vw * 0.044) + gap);
+    obstacles.forEach(function (o) {
+      if (o.top < vh - bottom && o.bottom > top) half = Math.min(half, o.left - gap - vw / 2);
+    });
+    half = Math.max(vw * 0.08, half);
+    root.style.setProperty('--stage-l', Math.round(vw / 2 - half) + 'px');
+    root.style.setProperty('--stage-w', Math.round(2 * half) + 'px');
     for (var k = 0; k < imgs.length; k++) if (imgs[k]._p) fit(imgs[k], imgs[k]._p);
   }
   function fit(img, p) {

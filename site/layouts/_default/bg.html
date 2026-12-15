@@ -183,27 +183,35 @@
   #album {
     position: fixed; z-index: 3; pointer-events: none;
     top: var(--album-top, 44vh); bottom: var(--album-bottom, 6vh);
-    /* From the title's own left edge, so the ask lines up under the meeting's
-       name; on the right it gives way to the music card (music.js's --say-r)
-       and no more. The announcement mirrors that reservation to stay centred;
-       the slideshow has no centre to keep, and mirroring it only shrank the
-       photo. */
-    left: 4.4vw; right: var(--say-r, 4.4vw);
+    left: 0; right: 0;
     opacity: 0; visibility: hidden;
     transition: opacity 0.5s ease, visibility 0s linear 0.5s;
   }
   body.album-on #album { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
-  /* Three across: the ask on the left, the photo, the album's code on the
-     right -- so the screen that shows the photos also says how to add one.
-     The ask is set like the footline, the code dark on a cream square
-     whatever the theme, because a light-on-dark code is one some phones will
-     not read. */
-  #album { display: flex; align-items: center; gap: 3vw; }
-  .album-ask { flex: none; white-space: nowrap; display: flex; flex-direction: column; gap: 0.8vh; }
+  /* The ask on the left, under the meeting's name; the photo centred on the
+     screen, as wide as it can be without reaching the ask or the corner; the
+     album's code in the bottom-right corner, stacked on the music card. So
+     the screen that shows the photos also says how to add one. album.js
+     places the stage and the code (--stage-l/--stage-w, --qr-right/--qr-bottom).
+     The code is dark on a cream square whatever the theme, because a
+     light-on-dark code is one some phones will not read. */
+  .album-ask {
+    position: absolute; left: 4.4vw; top: 50%; transform: translateY(-50%);
+    white-space: nowrap; display: flex; flex-direction: column; gap: 0.8vh;
+  }
   .album-ask b { font-size: 2.7vh; font-weight: 700; line-height: 1.15; }
   .album-ask span { font-size: 2vh; font-weight: 600; color: var(--muted); }
-  .album-stage { position: relative; flex: 1 1 auto; align-self: stretch; min-width: 0; }
-  .album-qr { flex: none; width: min(19vh, 15vw); height: auto; border-radius: 6px; display: block; }
+  .album-stage { position: absolute; top: 0; bottom: 0; left: var(--stage-l, 30vw); width: var(--stage-w, 40vw); }
+  #album-qr {
+    position: fixed; z-index: 4; display: block; pointer-events: none;
+    right: var(--qr-right, 4.4vw); bottom: var(--qr-bottom, 5.2vh);
+    width: min(19vh, 15vw); height: auto; border-radius: 6px;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s, bottom 0.25s ease;
+  }
+  body.album-on #album-qr { opacity: 1; visibility: visible; transition: opacity 0.5s ease, bottom 0.25s ease; }
+  body.album-on.album-squeezed #album-qr,
+  body.album-on.qr-off #album-qr { opacity: 0; visibility: hidden; }
   #album .album-stage img {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     display: block; opacity: 0; transition: opacity 1.2s ease;
@@ -400,8 +408,8 @@
 <div id="album" aria-hidden="true">
   <div class="album-ask"><b>Add your photos!</b><span>Link on Indico.</span></div>
   <div class="album-stage"><img alt=""><img alt=""></div>
-  <img class="album-qr" src="{{ "img/album-qr.svg" | relURL }}?v={{ substr (md5 (readFile "static/img/album-qr.svg")) 0 10 }}" alt="QR code to the shared photo album">
 </div>
+<img id="album-qr" src="{{ "img/album-qr.svg" | relURL }}?v={{ substr (md5 (readFile "static/img/album-qr.svg")) 0 10 }}" alt="QR code to the shared photo album">
 {{ end }}
 
 {{ with .Params.slide }}
