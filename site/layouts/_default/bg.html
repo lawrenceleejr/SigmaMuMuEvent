@@ -199,7 +199,8 @@
     white-space: nowrap; display: flex; flex-direction: column; gap: 0.8vh;
   }
   .album-ask > b { font-size: 2.7vh; font-weight: 700; line-height: 1.15; }
-  .album-ask .ask-sub { font-size: 2vh; font-weight: 600; color: var(--muted); }
+  /* wraps under the code rather than widening the column and shrinking the photo */
+  .album-ask .ask-sub { white-space: normal; max-width: 12em; line-height: 1.3; font-size: 2vh; font-weight: 600; color: var(--muted); }
   .album-stage { position: absolute; top: 0; bottom: 0; left: var(--stage-l, 30vw); width: var(--stage-w, 40vw); }
   #album-qr { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7vh;
     margin-bottom: 1.8vh; }
@@ -403,7 +404,7 @@
 <div id="album" aria-hidden="true">
   <div class="album-ask">
     <div id="album-qr"><span class="qr-label">Google Photos</span><img src="{{ "img/album-qr.svg" | relURL }}?v={{ substr (md5 (readFile "static/img/album-qr.svg")) 0 10 }}" alt="QR code to the shared photo album"></div>
-    <b>Add your photos!</b><span class="ask-sub">Link on Indico.</span>
+    <b>Add your photos!</b><span class="ask-sub">Scan QR code or find link on Indico.</span>
   </div>
   <div class="album-stage"><img alt=""><img alt=""></div>
 </div>
