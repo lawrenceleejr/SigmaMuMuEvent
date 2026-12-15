@@ -188,7 +188,18 @@
     transition: opacity 0.5s ease, visibility 0s linear 0.5s;
   }
   body.album-on #album { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
-  #album img {
+  /* Three across: the ask on the left, the photo, the album's code on the
+     right -- so the screen that shows the photos also says how to add one.
+     The ask is set like the footline, the code dark on a cream square
+     whatever the theme, because a light-on-dark code is one some phones will
+     not read. */
+  #album { display: flex; align-items: center; gap: 3vw; }
+  .album-ask { flex: 0 0 15vw; display: flex; flex-direction: column; gap: 0.8vh; }
+  .album-ask b { font-size: 2.7vh; font-weight: 700; line-height: 1.15; }
+  .album-ask span { font-size: 2vh; font-weight: 600; color: var(--muted); }
+  .album-stage { position: relative; flex: 1 1 auto; align-self: stretch; min-width: 0; }
+  .album-qr { flex: none; width: min(19vh, 15vw); height: auto; border-radius: 6px; display: block; }
+  #album .album-stage img {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     display: block; opacity: 0; transition: opacity 1.2s ease;
     border-radius: 3px;
@@ -196,7 +207,7 @@
                 0 14px 32px -6px rgba(0, 0, 0, 0.4),
                 0 48px 110px -18px rgba(0, 0, 0, 0.55);
   }
-  #album img.on { opacity: 1; }
+  #album .album-stage img.on { opacity: 1; }
   body.album-on.album-squeezed #album { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
 
   /* The secret switch: with an image set, the USMCC mark in the corner
@@ -381,7 +392,11 @@
 <div id="say-wrap"><div id="say"></div></div>
 
 {{ if and .Params.album_url site.Data.album }}
-<div id="album" aria-hidden="true"><img alt=""><img alt=""></div>
+<div id="album" aria-hidden="true">
+  <div class="album-ask"><b>Add your photos!</b><span>Link on Indico.</span></div>
+  <div class="album-stage"><img alt=""><img alt=""></div>
+  <img class="album-qr" src="{{ "img/album-qr.svg" | relURL }}?v={{ substr (md5 (readFile "static/img/album-qr.svg")) 0 10 }}" alt="QR code to the shared photo album">
+</div>
 {{ end }}
 
 {{ with .Params.slide }}

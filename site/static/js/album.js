@@ -12,6 +12,9 @@
  * and it gives way vertically to an announcement when one is up -- stepping
  * aside altogether if what is left would make a photo a postage stamp.
  *
+ * Beside the photo, on the left, an invitation to add one; on the right, a
+ * QR code to the album (site/static/img/album-qr.svg, made by album.py).
+ *
  * Each photo is fitted inside the box at its own aspect ratio, with the same
  * stacked shadow as bg1's image, held for seven seconds and crossfaded into
  * the next. Google serves any size asked for, so each is fetched at the box's
@@ -26,7 +29,8 @@
   if (!list || !list.length || !box || !btn) return;
 
   var body = document.body, root = document.documentElement;
-  var imgs = box.querySelectorAll('img');
+  var stage = box.querySelector('.album-stage') || box;
+  var imgs = stage.querySelectorAll('img');
   var HOLD = 7000;
   var front = 0, timer = 0, on = false, run = 0;
   var order = [], pos = 0;
@@ -68,13 +72,13 @@
     for (var k = 0; k < imgs.length; k++) if (imgs[k]._p) fit(imgs[k], imgs[k]._p);
   }
   function fit(img, p) {
-    var r = box.getBoundingClientRect();
+    var r = stage.getBoundingClientRect();
     var s = Math.min(r.width / p.w, r.height / p.h);
     img.style.width = Math.round(p.w * s) + 'px';
     img.style.height = Math.round(p.h * s) + 'px';
   }
   function src(p) {
-    var r = box.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    var r = stage.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
     var w = Math.max(320, Math.min(2560, Math.round(r.width * d)));
     var h = Math.max(240, Math.min(2560, Math.round(r.height * d)));
     return p.u + '=w' + w + '-h' + h;

@@ -56,6 +56,15 @@ if not photos:
     print(f'album: no photos found on the page; keeping {OUT.name} as it is')
     sys.exit(0)
 
+# The code beside the slideshow that takes a phone to the album. segno is not
+# in the standard library; where it is missing the committed code stays.
+try:
+    import segno
+    segno.make(url, error='m').save(str(ROOT / 'site/static/img/album-qr.svg'), kind='svg',
+        scale=10, border=2, dark='#201e1d', light='#f5f0e1', xmldecl=False, omitsize=True)
+except ImportError:
+    pass
+
 title = re.search(r'<title>(.*?) - Google Photos</title>', page)
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps({'title': title.group(1) if title else '', 'photos': photos},
