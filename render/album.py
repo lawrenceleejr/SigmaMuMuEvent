@@ -56,12 +56,14 @@ if not photos:
     print(f'album: no photos found on the page; keeping {OUT.name} as it is')
     sys.exit(0)
 
-# The code beside the slideshow that takes a phone to the album. segno is not
-# in the standard library; where it is missing the committed code stays.
+# The code beside the slideshow (bg2's qr_url, falling back to the album).
+# segno is not in the standard library; where it is missing the committed
+# code stays.
+q = re.search(r'^\s*qr_url:\s*"([^"]+)"', SRC.read_text(), re.M)
 try:
     import segno
-    segno.make(url, error='m').save(str(ROOT / 'site/static/img/album-qr.svg'), kind='svg',
-        scale=10, border=2, dark='#201e1d', light='#f5f0e1', xmldecl=False, omitsize=True)
+    segno.make(q.group(1) if q else url, error='m').save(str(ROOT / 'site/static/img/bg2-qr.svg'),
+        kind='svg', scale=10, border=2, dark='#201e1d', light='#f5f0e1', xmldecl=False, omitsize=True)
 except ImportError:
     pass
 

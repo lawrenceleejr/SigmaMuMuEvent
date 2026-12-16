@@ -404,8 +404,8 @@
 {{ if and .Params.album_url site.Data.album }}
 <div id="album" aria-hidden="true">
   <div class="album-ask">
-    <div id="album-qr"><span class="qr-label">Google Photos</span><img src="{{ "img/album-qr.svg" | relURL }}?v={{ substr (md5 (readFile "static/img/album-qr.svg")) 0 10 }}" alt="QR code to the shared photo album"></div>
-    <b>Add your photos!</b><span class="ask-sub">Scan QR code or<br>find link on Indico.</span>
+    {{ with .Params.qr_url }}<div id="album-qr"><span class="qr-label">{{ $.Params.qr_label }}</span><img src="{{ "img/bg2-qr.svg" | relURL }}?v={{ substr (md5 (readFile "static/img/bg2-qr.svg")) 0 10 }}" alt="QR code to {{ $.Params.qr_label }}"></div>{{ end }}
+    {{ with .Params.qr_ask }}<b>{{ . }}</b>{{ end }}
   </div>
   <div class="album-stage"><img alt=""><img alt=""></div>
 </div>

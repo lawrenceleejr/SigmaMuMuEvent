@@ -16,6 +16,12 @@ params:
   # the title. render/album.py reads it into site/data/album.json at every
   # build. Delete the line and the button disappears.
   album_url: "https://photos.google.com/share/AF1QipNsCvfX0Q-PAPwZZNIfpz97GNaJyPdNfwZYgFHXxZUj1EOzfeSzYZPn5aCfZl43JQ?key=UjhnSlJYSWsxTXcwNzVfWjRIUVloZnFQUHZEbTVR"
+  # The code shown beside the slideshow, under the title: where it goes, the
+  # line printed over it, and the line beneath. render/album.py remakes the
+  # code (site/static/img/bg2-qr.svg) from qr_url.
+  qr_url: "https://db.muoncollider.us/"
+  qr_label: "db.muoncollider.us"
+  qr_ask: "Join the USMCC!"
   # Music: the playlist and token are set once, in hugo.toml. Either can be
   # overridden here with music_playlist / music_token.
   # The room this is for: lights down, projector on.
