@@ -7,15 +7,15 @@ One image rather than a grid of eight, because a mail client or a paste
 will rearrange a table of images and cannot rearrange a picture. Two rows
 of four across the mail's 512px column, drawn at twice that for sharp
 screens, with cream gutters so the tiles sit on the sheet they are pasted
-into. The two portraits take opposite corners -- the tunnel tour top left,
-the dog bottom right -- and the wide frames take the large tiles. Each tile
+into. The tunnel tour, the one portrait, anchors the top left, and the wide
+frames take the large tiles. Each tile
 is cropped about a chosen point so the faces stay in.
 
 The sources are the organizers' favourites, kept at 2000px in
 site/static/photos/usmcc2026/, plus two crowd shots from the shared album
 (#104, the panel from the full room, and #71, a packed parallel session) so
-the banner shows the meeting as well as its people. Nine tiles: four on
-top, five below.
+the banner shows the meeting as well as its people. Eight tiles, four
+to a row.
 """
 from pathlib import Path
 from PIL import Image
@@ -31,8 +31,8 @@ CREAM = (245, 240, 225)
 ROWS = [
     [('tunnel', 167, (0.5, 0.5)), ('hfofo', 375, (0.5, 0.5)),
      ('vr', 200, (0.59, 0.45)), ('fusion', 270, (0.55, 0.5))],
-    [('peskin', 200, (0.56, 0.45)), ('panel-crowd', 220, (0.5, 0.5)),
-     ('room', 170, (0.45, 0.55)), ('rf', 250, (0.63, 0.45)), ('dog', 168, (0.5, 0.5))],
+    [('peskin', 260, (0.55, 0.45)), ('panel-crowd', 270, (0.5, 0.5)),
+     ('room', 212, (0.45, 0.55)), ('rf', 270, (0.6, 0.45))],
 ]
 
 def tile(name, w, h, focus):
