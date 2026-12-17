@@ -5,6 +5,7 @@
 | `hepalumni-invitation.html` | the reunion invitation | Old friends, new physics |
 | `usmcc2026-registration.html` | registration is open for the annual meeting | USMCC 2026 registration is open |
 | `usmcc2026-recap.html` | the thank-you and recap after the meeting | USMCC 2026: what a week |
+| `usmcc2026-poster-prizes.html` | the poster prize winners (placeholders until the names are in) | USMCC 2026 poster prize winners |
 
 Each has a `.txt` beside it — set that as the multipart/alternative part.
 Both wear the cream skin. The meeting mail was the dark one until the Gmail

@@ -39,6 +39,9 @@ const MAILS = [
   { src: 'email/usmcc2026-recap.html',
     out: 'site/static/mail/recap/index.html',
     paste: 'site/static/mail/recap/paste/index.html' },
+  { src: 'email/usmcc2026-poster-prizes.html',
+    out: 'site/static/mail/posters/index.html',
+    paste: 'site/static/mail/posters/paste/index.html' },
 ];
 
 
