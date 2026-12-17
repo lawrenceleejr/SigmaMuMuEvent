@@ -10,8 +10,7 @@ from December 13 to 16, with another 23 joining online. People registered from
 at least 20 states and 6 other countries, and 79% were from outside the Bay
 Area.
 
-The week opened on Sunday evening with σμμ, a reunion for alumni of HEP and related fields, where we got to catch up with old friends. At the meeting, plenary talks made our physics case for the highest energies, took stock of the detector and accelerator advancements, and showed how AI, intense beam facilities, and a new crop
-of summer students are pushing things forward. Eric Isaacs (RCSA) gave us a
+The week opened on Sunday evening with σμμ, a reunion for alumni of HEP and related fields, where we got to catch up with old friends. At the meeting, plenary talks made our physics case for the highest energies, took stock of the detector and accelerator advancements, and showed how AI, intense beam facilities, and new accelerator traineeships are pushing things forward. The Kavli Foundation's "Worlds Collide" panel brought artists, writers, and physicists together over lunch to talk about communicating abstract ideas, with lessons from art and the history of big science. Eric Isaacs (RCSA) gave us a
 fascinating look at how private foundations have funded big science, and the 44 talks across 11 parallel sessions were full of
 new results. Chris Rogers (RAL) walked us through the so-called miracles a muon
 collider is supposed to need and how far we've come on each one. Raman Sundrum (UMD)
