@@ -16,9 +16,7 @@ of summer students are pushing things forward. Eric Isaacs (RCSA) gave us a
 fascinating look at how private foundations have funded big science, and the 44 talks across 11 parallel sessions were full of
 new results. Chris Rogers (RAL) walked us through the so-called miracles a muon
 collider is supposed to need and how far we've come on each one. Raman Sundrum (UMD)
-gave the closing talk and left the whole room excited for what comes next. On
-the last afternoon, 35 posters went up at SLAC alongside the IMCC Demonstrator
-Workshop, with new cooling-channel designs, high-temperature superconducting
+gave the closing talk and left the whole room excited for what comes next. Throughout the week, 35 posters were shown, with new cooling-channel designs, high-temperature superconducting
 magnets and RF cavities, machine-learning reconstruction for the MAIA detector,
 faster background simulation, and fresh theory ideas.
 
