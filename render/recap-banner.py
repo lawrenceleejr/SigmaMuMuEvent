@@ -31,7 +31,8 @@ CREAM = (245, 240, 225)
 ROWS = [
     [('tunnel', 167, (0.5, 0.5)), ('hfofo', 375, (0.5, 0.5)),
      ('vr', 200, (0.59, 0.45)), ('fusion', 270, (0.55, 0.5))],
-    [('peskin', 260, (0.55, 0.45)), ('panel-crowd', 270, (0.5, 0.5)),
+    # people and crowds alternate, so the two full rooms are not side by side
+    [('panel-crowd', 270, (0.5, 0.5)), ('peskin', 260, (0.55, 0.45)),
      ('room', 212, (0.45, 0.55)), ('rf', 270, (0.6, 0.45))],
 ]
 
