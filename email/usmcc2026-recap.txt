@@ -12,11 +12,10 @@ Area.
 
 The week opened on Sunday evening with σμμ, where we got to catch up with old friends. The plenaries made our physics case for the 10 TeV scale, took stock of the detector
 and the accelerator, and showed how AI, intense beam facilities, and a new crop
-of summer students are pushing things forward. Eric Isaacs gave us a
-fascinating look at how private foundations have funded big science in its
-earliest days, and the 44 talks across eleven parallel sessions were full of
-new results. Chris Rogers walked us through the so-called miracles a muon
-collider is supposed to need and how far we've come on each one. Raman Sundrum
+of summer students are pushing things forward. Eric Isaacs (RCSA) gave us a
+fascinating look at how private foundations have funded big science, and the 44 talks across eleven parallel sessions were full of
+new results. Chris Rogers (RAL) walked us through the so-called miracles a muon
+collider is supposed to need and how far we've come on each one. Raman Sundrum (UMD)
 gave the closing talk and left the whole room excited for what comes next. On
 the last afternoon, 35 posters went up at SLAC alongside the IMCC Demonstrator
 Workshop, with new cooling-channel designs, high-temperature superconducting
