@@ -36,6 +36,9 @@ const MAILS = [
   { src: 'email/usmcc2026-registration.html',
     out: 'site/static/mail/registration/index.html',
     paste: 'site/static/mail/registration/paste/index.html' },
+  { src: 'email/usmcc2026-recap.html',
+    out: 'site/static/mail/recap/index.html',
+    paste: 'site/static/mail/recap/paste/index.html' },
 ];
 
 
