@@ -10,9 +10,7 @@ from December 13 to 16, with another 23 joining online. People registered from
 at least 20 states and six other countries, and 79% were from outside the Bay
 Area.
 
-The week opened on Sunday evening with σμμ, where we got to catch up with old
-friends who now work in industry. The plenaries set our physics case beside
-what plasma colliders and FCC-hh could do at 10 TeV, took stock of the detector
+The week opened on Sunday evening with σμμ, where we got to catch up with old friends. The plenaries made our physics case for the 10 TeV scale, took stock of the detector
 and the accelerator, and showed how AI, intense beam facilities, and a new crop
 of summer students are pushing things forward. Eric Isaacs gave us a
 fascinating look at how private foundations have funded big science in its
