@@ -522,12 +522,14 @@ body > .header,
    support/contact fields in the event's settings and Indico stops rendering
    it at all -- then this rule matches nothing and can go. */
 .conf_leftMenu .support_box { display: none !important; }
-/* "My Conference" -- Indico's per-user group (My Contributions, and My
-   Registration or My Sessions where they apply). It has no class of its
-   own; what marks it is a heading that is not a link, <a class="no-link">,
-   over a sub-menu, and it is the only item in this menu built that way, so
-   that is what is matched. The whole group goes, sub-items with it. */
-.conf_leftMenu #outer > li.menuConfTitle:has(> a.no-link) { display: none !important; }
+/* "My Conference" -- Indico's per-user group heading over My Contributions
+   (and My Registration or My Sessions where they apply). The heading is not a
+   link, <a class="no-link">, and it is the only item in this menu built that
+   way. Only the heading goes: the links under it stay, with Indico's indent
+   taken away, so My Contributions reads as one more item in the list. */
+.conf_leftMenu #outer > li.menuConfTitle > a.no-link { display: none !important; }
+.conf_leftMenu #outer > li.menuConfTitle > ul.inner { margin: 0 !important; padding: 0 !important; }
+.conf_leftMenu #outer ul.inner li a { padding-left: 0.2rem !important; }
 
 .conf_leftMenu nav,
 .conf_leftMenu ul,
@@ -575,10 +577,13 @@ body > .header,
    registration form. The participant list lives under the same path and is
    excluded by name.
 
+   Top-level items only (#outer > li): a "My Registration" link under the My
+   Conference group points at the same form and must stay an ordinary line.
+
    Consequence worth knowing: this follows the link, not the wording. Rename
    the item and it stays styled; point some other item at the registration
    form and that one gets it too. */
-.conf_leftMenu li a[href*="/registration"]:not([href*="participants"]) {
+.conf_leftMenu #outer > li > a[href*="/registration"]:not([href*="participants"]) {
   color: var(--smm-accent) !important;
   padding-top: 0.9rem !important;
   padding-bottom: 0.9rem !important;
@@ -587,14 +592,14 @@ body > .header,
   letter-spacing: -0.02em !important;
   line-height: 1.1 !important;
 }
-.conf_leftMenu li a[href*="/registration"]:not([href*="participants"]):hover {
+.conf_leftMenu #outer > li > a[href*="/registration"]:not([href*="participants"]):hover {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 /* And on the registration page itself it keeps the size rather than falling
    back to the selected-item styling, which is set for a one-line item. */
-.conf_leftMenu .menuConfSelected > a[href*="/registration"]:not([href*="participants"]),
-.conf_leftMenu li.selected > a[href*="/registration"]:not([href*="participants"]) {
+.conf_leftMenu #outer > li.menuConfSelected > a[href*="/registration"]:not([href*="participants"]),
+.conf_leftMenu #outer > li.selected > a[href*="/registration"]:not([href*="participants"]) {
   font-size: 1.75rem !important;
   font-weight: 800 !important;
 }
