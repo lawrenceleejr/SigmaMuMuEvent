@@ -12,9 +12,10 @@ the dog bottom right -- and the wide frames take the large tiles. Each tile
 is cropped about a chosen point so the faces stay in.
 
 The sources are the organizers' favourites, kept at 2000px in
-site/static/photos/usmcc2026/. Of the twelve sent, the two black-and-white
-frames, the fire-pit evening, and one of the posters did not fit: eight is
-what a 512px banner can hold and still show faces.
+site/static/photos/usmcc2026/, plus two crowd shots from the shared album
+(#104, the panel from the full room, and #71, a packed parallel session) so
+the banner shows the meeting as well as its people. Nine tiles: four on
+top, five below.
 """
 from pathlib import Path
 from PIL import Image
@@ -30,8 +31,8 @@ CREAM = (245, 240, 225)
 ROWS = [
     [('tunnel', 167, (0.5, 0.5)), ('hfofo', 375, (0.5, 0.5)),
      ('vr', 240, (0.59, 0.45)), ('fusion', 230, (0.45, 0.5))],
-    [('peskin', 300, (0.56, 0.45)), ('kavli', 375, (0.5, 0.55)),
-     ('rf', 170, (0.56, 0.45)), ('dog', 167, (0.5, 0.5))],
+    [('peskin', 240, (0.55, 0.45)), ('panel-crowd', 260, (0.5, 0.5)),
+     ('room', 200, (0.45, 0.55)), ('rf', 140, (0.47, 0.45)), ('dog', 168, (0.5, 0.5))],
 ]
 
 def tile(name, w, h, focus):
