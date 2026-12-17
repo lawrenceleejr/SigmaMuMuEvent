@@ -515,6 +515,12 @@ body > .header,
    support/contact fields in the event's settings and Indico stops rendering
    it at all -- then this rule matches nothing and can go. */
 .conf_leftMenu .support_box { display: none !important; }
+/* "My Conference" -- Indico's per-user group (My Contributions, and My
+   Registration or My Sessions where they apply). It has no class of its
+   own; what marks it is a heading that is not a link, <a class="no-link">,
+   over a sub-menu, and it is the only item in this menu built that way, so
+   that is what is matched. The whole group goes, sub-items with it. */
+.conf_leftMenu #outer > li.menuConfTitle:has(> a.no-link) { display: none !important; }
 
 .conf_leftMenu nav,
 .conf_leftMenu ul,
