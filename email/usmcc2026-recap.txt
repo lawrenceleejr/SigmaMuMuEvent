@@ -10,12 +10,25 @@ from December 13 to 16. People registered from
 at least 20 states and 6 other countries, and 79% were from outside the Bay
 Area.
 
-The week opened on Sunday evening with σμμ, a reunion for alumni of HEP and related fields, where we got to catch up with old friends. At the meeting, plenary talks made our physics case for the highest energies, took stock of the detector and accelerator advancements, and showed how AI, intense beam facilities, and new accelerator traineeships are pushing things forward. The Kavli Foundation's "Worlds Collide" panel brought artists, writers, and physicists together over lunch to talk about communicating abstract ideas, with lessons from art and the history of big science. A lunch session on Monday discussed the environmental impact of our field. (Please fill out the sustainability survey at https://forms.gle/R5M8T5SHs5JLWAwM9, if you haven't already.) Eric Isaacs (RCSA) gave us a
-fascinating look at how private foundations have funded big science, and the 44 talks across 11 parallel sessions were full of
-new results. Chris Rogers (RAL) walked us through the "miracles" a muon collider supposedly needs, and how far we've come on each one, to the point that only challenges remain. Raman Sundrum (UMD)
-gave the closing talk and left the whole room excited for what comes next. Throughout the week, 35 posters were shown, with new cooling-channel designs, high-temperature superconducting
-magnets and RF cavities, machine-learning reconstruction for the MAIA detector,
-faster background simulation, and fresh theory ideas.
+The week opened on Sunday evening with σμμ, a reunion for alumni of HEP and
+related fields, where we got to catch up with old friends. At the meeting,
+plenary talks made our physics case for the highest energies, took stock of the
+detector and accelerator advancements, and showed how AI, intense beam
+facilities, and new accelerator traineeships are pushing things forward. The 44
+talks across 11 parallel sessions were full of new results. Throughout the
+week, 35 posters were shown, with new cooling-channel designs, high-temperature
+superconducting magnets and RF cavities, machine-learning reconstruction for
+the MAIA detector, faster background simulation, and fresh theory ideas. The
+Kavli Foundation's "Worlds Collide" panel brought artists, writers, and
+physicists together over lunch to talk about communicating abstract ideas, with
+lessons from art and the history of big science. A lunch session on Monday
+discussed the environmental impact of our field. (Please fill out the
+sustainability survey at https://forms.gle/R5M8T5SHs5JLWAwM9, if you haven't
+already.) Eric Isaacs (RCSA) gave us a fascinating look at how private
+foundations have funded big science. Chris Rogers (RAL) walked us through the
+"miracles" a muon collider supposedly needs, and how far we've come on each
+one, to the point that only challenges remain. Raman Sundrum (UMD) gave the
+closing talk and left the whole room excited for what comes next.
 
 
 Thank you to everyone who made the event possible.
