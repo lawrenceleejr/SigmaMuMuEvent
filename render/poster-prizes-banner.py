@@ -4,14 +4,14 @@
     python3 render/poster-prizes-banner.py
 
 One image, like the recap banner, so a mail client or a paste cannot
-rearrange it: the four winners in a single row across the mail's 512px
-column, drawn at twice that, with cream gutters. The Beckwith photo is a
-placeholder from another meeting until one from USMCC 2026 turns up.
+rearrange it. The four winners in alphabetical order, two to a row, each
+photo whole: no cropping, at its own aspect ratio. Each row's height is
+whatever makes its two photos fill the mail's 512px column (drawn at twice
+that), so the rows differ a little in height. Cream gutters between.
 
-Each tile is a crop box in the source (fractions of its width and height,
-centre and zoom), so a tile can come in close on a face as well as frame
-a wide shot. The Doherty frame came over-exposed and grey, so its levels
-are stretched.
+The Doherty frame came over-exposed and grey, so its levels are stretched.
+The Beckwith photo is a placeholder from another meeting until one from
+USMCC 2026 turns up.
 """
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -19,38 +19,33 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'site/static/photos/usmcc2026'
 OUT = ROOT / 'site/static/photos/web/usmcc2026-poster-prizes-banner.jpg'
-W, H, GAP = 1024, 300, 4
+W, GAP = 1024, 4
 CREAM = (245, 240, 225)
+STRETCH = {'prize-doherty'}
 
-# name, tile width, focus (fraction across, fraction down), zoom (1 = the
-# largest crop that fits), stretch levels?
-TILES = [                                   # alphabetical, as in the mail
-    ('prize-beckwith', 256, (0.40, 0.42), 1.15, False),  # placeholder from another meeting
-    ('prize-choi',     256, (0.45, 0.42), 1.35, False),
-    ('prize-doherty',  250, (0.50, 0.48), 1.1, True),
-    ('prize-zhang',    250, (0.46, 0.40), 1.35, False),
-]
+ROWS = [['prize-beckwith', 'prize-choi'], ['prize-doherty', 'prize-zhang']]
 
-def tile(name, w, focus, zoom, stretch):
+def load(name):
     im = ImageOps.exif_transpose(Image.open(SRC / f'{name}.jpg')).convert('RGB')
-    if stretch:
-        im = ImageOps.autocontrast(im, cutoff=(1, 0.5))
-    target = w / H
-    iw, ih = im.size
-    if iw / ih > target:
-        cw, ch = ih * target, ih
-    else:
-        cw, ch = iw, iw / target
-    cw, ch = round(cw / zoom), round(ch / zoom)
-    x = min(max(0, round(focus[0] * iw - cw / 2)), iw - cw)
-    y = min(max(0, round(focus[1] * ih - ch / 2)), ih - ch)
-    return im.crop((x, y, x + cw, y + ch)).resize((w, H), Image.LANCZOS)
+    return ImageOps.autocontrast(im, cutoff=(1, 0.5)) if name in STRETCH else im
 
-assert sum(t[1] for t in TILES) + GAP * (len(TILES) - 1) == W, 'tiles do not fill the width'
+rows = []
+for names in ROWS:
+    ims = [load(n) for n in names]
+    aspects = [im.width / im.height for im in ims]
+    h = (W - GAP * (len(ims) - 1)) / sum(aspects)
+    ws = [round(a * h) for a in aspects]
+    ws[-1] = W - GAP * (len(ims) - 1) - sum(ws[:-1])   # absorb rounding
+    rows.append([im.resize((w, round(h)), Image.LANCZOS) for im, w in zip(ims, ws)])
+
+H = sum(r[0].height for r in rows) + GAP * (len(rows) - 1)
 banner = Image.new('RGB', (W, H), CREAM)
-x = 0
-for name, w, focus, zoom, stretch in TILES:
-    banner.paste(tile(name, w, focus, zoom, stretch), (x, 0))
-    x += w + GAP
+y = 0
+for r in rows:
+    x = 0
+    for im in r:
+        banner.paste(im, (x, y))
+        x += im.width + GAP
+    y += r[0].height + GAP
 banner.save(OUT, quality=82, optimize=True, progressive=True)
 print(f'{OUT.relative_to(ROOT)}  {W}x{H}  ({OUT.stat().st_size // 1024} KB)')
