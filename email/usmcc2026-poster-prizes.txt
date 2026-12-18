@@ -6,10 +6,11 @@ Stanford/SLAC · December 13–16, 2026
 CONGRATULATIONS TO OUR POSTER PRIZE WINNERS!
 
 Thank you to everyone who presented at USMCC 2026. With 35 posters over the
-week, the judges had a hard time choosing. Here are this year's winners, in
-each of our two categories.
+week, the judges had a hard time choosing. Here are this year's winners.
 
-UNDERGRADUATE
+Rosalyn Beckwith (Northeastern)
+Simulation of AGS Proton Bunch Compression for Muon Collider Applications
+Poster (PDF): https://indico.muoncollider.us/event/66/contributions/606/attachments/302/508/USMCC_BECKWITH_POSTER_12_2026.pdf
 
 Ju-Yeol Choi (Iowa)
 The Neutrino Flux and its Secondaries at the Muon Collider
@@ -18,12 +19,6 @@ Poster page: https://indico.muoncollider.us/event/66/contributions/619/
 Regan Doherty (Brown)
 Local Calibration of MAIA Calorimeter Signals using Cluster Moments
 Poster (PDF): https://indico.muoncollider.us/event/66/contributions/675/attachments/309/515/USMCC_Doherty.pdf
-
-GRADUATE STUDENT
-
-Rosalyn Beckwith (Northeastern)
-Simulation of AGS Proton Bunch Compression for Muon Collider Applications
-Poster (PDF): https://indico.muoncollider.us/event/66/contributions/606/attachments/302/508/USMCC_BECKWITH_POSTER_12_2026.pdf
 
 Aubrey Zhang (UChicago)
 Ionization Cooling Performance Limits and Tradeoffs from Multiobjective Optimizations of a Rectilinear 6D Ionization Cooling Channel
