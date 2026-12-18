@@ -11,23 +11,26 @@ each of our two categories.
 
 UNDERGRADUATE
 
-[Winner 1 name] ([Affil.])
-[Poster title]
-Poster (PDF): [PDF link 1]
+Ju-Yeol Choi (Iowa)
+The Neutrino Flux and its Secondaries at the Muon Collider
+Poster page: https://indico.muoncollider.us/event/66/contributions/619/
 
-[Winner 2 name] ([Affil.])
-[Poster title]
-Poster (PDF): [PDF link 2]
+Regan Doherty (Brown)
+Local Calibration of MAIA Calorimeter Signals using Cluster Moments
+Poster (PDF): https://indico.muoncollider.us/event/66/contributions/675/attachments/309/515/USMCC_Doherty.pdf
 
 GRADUATE STUDENT
 
-[Winner 3 name] ([Affil.])
-[Poster title]
-Poster (PDF): [PDF link 3]
+Rosalyn Beckwith (Northeastern)
+Simulation of AGS Proton Bunch Compression for Muon Collider Applications
+Poster (PDF): https://indico.muoncollider.us/event/66/contributions/606/attachments/302/508/USMCC_BECKWITH_POSTER_12_2026.pdf
 
-[Winner 4 name] ([Affil.])
-[Poster title]
-Poster (PDF): [PDF link 4]
+Aubrey Zhang (UChicago)
+Ionization Cooling Performance Limits and Tradeoffs from Multiobjective Optimizations of a Rectilinear 6D Ionization Cooling Channel
+Poster (PDF): https://indico.muoncollider.us/event/66/contributions/667/attachments/233/386/Aubrey_Zhang_muon_collider_meeting_poster_2026.pdf
+
+You can see all of this year's posters on Indico:
+https://indico.muoncollider.us/event/66/contributions/?config=daa7db1b-459c-4eb5-b8e8-f989b9c1200c
 
 Congratulations to our winners, and thank you to the judges and to every
 student who shared their work. We hope to see you next time.
