@@ -7,7 +7,7 @@ One image, like the recap banner, so a mail client or a paste cannot
 rearrange it. The four winners in alphabetical order, two to a row, each
 photo whole: no cropping, at its own aspect ratio. Each row's height is
 whatever makes its two photos fill the mail's 512px column (drawn at twice
-that), so the rows differ a little in height, with dark gutters between.
+that), so the rows differ a little in height. The photos meet edge to edge.
 
 The Doherty frame came over-exposed and grey, so its levels are stretched.
 The Beckwith photo is from another meeting (none was found from USMCC
@@ -20,7 +20,7 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'site/static/photos/usmcc2026'
 OUT = ROOT / 'site/static/photos/web/usmcc2026-poster-prizes-banner.jpg'
-W, GAP = 1024, 4
+W, GAP = 1024, 0   # no gutters: Outlook repaints the sheet, so no baked-in colour can match it
 GROUND = (20, 19, 18)          # the dark mail sheet, #141312
 STRETCH = {'prize-doherty'}
 GRADE = {'prize-beckwith'}
