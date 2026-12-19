@@ -10,8 +10,8 @@ whatever makes its two photos fill the mail's 512px column (drawn at twice
 that), so the rows differ a little in height. Cream gutters between.
 
 The Doherty frame came over-exposed and grey, so its levels are stretched.
-The Beckwith photo is a placeholder from another meeting until one from
-USMCC 2026 turns up.
+The Beckwith photo is from another meeting (none was found from USMCC
+2026), so it gets a light grade to sit with the others.
 """
 from pathlib import Path
 import math
