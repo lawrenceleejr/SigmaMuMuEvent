@@ -14,7 +14,8 @@ The Beckwith photo is a placeholder from another meeting until one from
 USMCC 2026 turns up.
 """
 from pathlib import Path
-from PIL import Image, ImageOps
+import math
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'site/static/photos/usmcc2026'
@@ -22,11 +23,29 @@ OUT = ROOT / 'site/static/photos/web/usmcc2026-poster-prizes-banner.jpg'
 W, GAP = 1024, 4
 CREAM = (245, 240, 225)
 STRETCH = {'prize-doherty'}
+GRADE = {'prize-beckwith'}
+
+def grade(im):
+    """Lift a flat phone shot: levels, midtones up, a gentle S-curve, a touch
+    warmer and more saturated, light sharpening."""
+    im = ImageOps.autocontrast(im, cutoff=(0.5, 1.5), preserve_tone=True)
+    def curve(i):
+        v = (i / 255) ** 0.88
+        v += 0.18 * (v - 0.5) * (1 - abs(2 * v - 1))
+        return max(0, min(255, round(v * 255)))
+    im = im.point([curve(i) for i in range(256)] * 3)
+    r, g, b = im.split()
+    r = r.point(lambda x: min(255, round(x * 1.02)))
+    b = b.point(lambda x: round(x * 0.98))
+    im = ImageEnhance.Color(Image.merge('RGB', (r, g, b))).enhance(1.12)
+    return im.filter(ImageFilter.UnsharpMask(radius=2.5, percent=40, threshold=3))
 
 ROWS = [['prize-beckwith', 'prize-choi'], ['prize-doherty', 'prize-zhang']]
 
 def load(name):
     im = ImageOps.exif_transpose(Image.open(SRC / f'{name}.jpg')).convert('RGB')
+    if name in GRADE:
+        return grade(im)
     return ImageOps.autocontrast(im, cutoff=(1, 0.5)) if name in STRETCH else im
 
 rows = []
