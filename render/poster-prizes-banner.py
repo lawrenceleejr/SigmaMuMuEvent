@@ -5,7 +5,7 @@
 
 One image, like the recap banner, so a mail client or a paste cannot
 rearrange it. The four winners in alphabetical order, two to a row, each
-photo whole: no cropping, at its own aspect ratio. Each row's height is
+photo at its own aspect ratio, whole unless ZOOM brings one closer. Each row's height is
 whatever makes its two photos fill the mail's 512px column (drawn at twice
 that), so the rows differ a little in height. The photos meet edge to edge.
 
@@ -24,6 +24,9 @@ W, GAP = 1024, 0   # no gutters: Outlook repaints the sheet, so no baked-in colo
 GROUND = (20, 19, 18)          # the dark mail sheet, #141312
 STRETCH = set()
 GRADE = {'prize-beckwith'}
+# A closer view, keeping the photo's own aspect ratio: zoom factor and the
+# point to centre on (fraction across, fraction down).
+ZOOM = {'prize-doherty': (1.6, (0.44, 0.55))}   # bring Regan forward
 
 def grade(im):
     """Lift a flat phone shot: levels, midtones up, a gentle S-curve, a touch
@@ -44,6 +47,12 @@ ROWS = [['prize-beckwith', 'prize-choi'], ['prize-doherty', 'prize-zhang']]
 
 def load(name):
     im = ImageOps.exif_transpose(Image.open(SRC / f'{name}.jpg')).convert('RGB')
+    if name in ZOOM:
+        z, (fx, fy) = ZOOM[name]
+        cw, ch = round(im.width / z), round(im.height / z)
+        x = min(max(0, round(fx * im.width - cw / 2)), im.width - cw)
+        y = min(max(0, round(fy * im.height - ch / 2)), im.height - ch)
+        im = im.crop((x, y, x + cw, y + ch))
     if name in GRADE:
         return grade(im)
     return ImageOps.autocontrast(im, cutoff=(1, 0.5)) if name in STRETCH else im
